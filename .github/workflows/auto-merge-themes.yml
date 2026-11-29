@@ -2,10 +2,19 @@ name: Auto-merge theme PRs
 
 # Theme PRs that pass every check need no human judgment: the validate check
 # runs T3Code's own parser and the ownership check enforces authorship, so
-# this merges them on a schedule and kicks the screenshot pipeline. Label a
-# PR `hold` to keep it open for manual review.
+# this merges them and kicks the screenshot pipeline. Label a PR `hold` to
+# keep it open for manual review.
+#
+# The main trigger is a Validate run on a PR finishing. GitHub's cron is best
+# effort and has gone 5+ hours between `*/30` runs, so the schedule is only a
+# backstop. workflow_run runs this file from main with main's token, even for
+# fork PRs; the script never checks out or runs PR code, it only reads the
+# theme JSON through the API.
 
 on:
+  workflow_run:
+    workflows: [Validate]
+    types: [completed]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -16,6 +25,12 @@ concurrency:
 
 jobs:
   merge:
+    # Validate also runs on pushes to main; only a passing PR run can make one
+    # mergeable.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: write
