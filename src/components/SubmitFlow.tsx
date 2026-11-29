@@ -105,6 +105,10 @@ export default function SubmitFlow({
       appearance: raw.appearance,
       author,
       ...(description.trim() ? { description: description.trim() } : {}),
+      // T3Code derives unset roles from these seeds, so dropping them would
+      // publish a theme that differs from the preview.
+      ...(raw.canvas !== undefined ? { canvas: raw.canvas } : {}),
+      ...(raw.accent !== undefined ? { accent: raw.accent } : {}),
       colors: raw.colors,
       ...(raw.variants ? { variants: raw.variants } : {}),
       ...(draft.definition.css ? { css: draft.definition.css } : {}),
