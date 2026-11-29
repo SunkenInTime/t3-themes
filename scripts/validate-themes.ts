@@ -6,6 +6,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { themeSubmissionLink } from "../src/lib/themeSubmission";
+import { THEME_CSS_MAX_LENGTH } from "../src/vendor/t3code/shims/contracts";
 import { themeCssLoadsRemoteFiles } from "../src/vendor/t3code/shared/themeCss";
 import {
   parseThemeFile,
@@ -42,7 +43,7 @@ function validateColorParserCompatibility(): void {
     '[data-workspace-area="conversation"] { background: coral; }',
     "Theme import/export must preserve decorative CSS",
   );
-  for (const css of [42, "x".repeat(20_001)]) {
+  for (const css of [42, "x".repeat(THEME_CSS_MAX_LENGTH + 1)]) {
     assert.throws(
       () => parseThemeFile({ ...JSON.parse(serializeThemeFile(theme)), css }),
       /Theme CSS must be text/,

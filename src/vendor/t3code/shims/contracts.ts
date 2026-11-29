@@ -1,7 +1,7 @@
 // Local shim for `@t3tools/contracts`, a private t3code package. The theme
 // parser needs `EnvironmentTheme` and its CSS size limit.
 type EnvironmentThemeColors = Readonly<Record<string, string>>;
-export const THEME_CSS_MAX_LENGTH = 20_000;
+export const THEME_CSS_MAX_LENGTH = 100_000;
 
 export type EnvironmentTheme = {
   readonly id: string;
