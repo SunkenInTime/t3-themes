@@ -1,7 +1,8 @@
 // Re-fetches the vendored T3Code files from upstream. Run by the scheduled
 // sync-vendor workflow; safe to run locally too. Only files vendored verbatim
 // are listed here — the shims (lib/utils.ts, ThemePreviewCircles.ts,
-// shims/contracts.ts, rpc/atomRegistry.ts, state/server.ts) are ours.
+// shims/contracts.ts, rpc/atomRegistry.ts, state/server.ts, i18n/messages.ts,
+// themeBackground.ts) are ours.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
