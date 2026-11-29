@@ -19,10 +19,6 @@ on:
     - cron: "*/30 * * * *"
   workflow_dispatch:
 
-concurrency:
-  group: auto-merge-themes
-  cancel-in-progress: false
-
 jobs:
   merge:
     # Validate also runs on pushes to main; only a passing PR run can make one
@@ -31,6 +27,12 @@ jobs:
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.event == 'pull_request' &&
        github.event.workflow_run.conclusion == 'success')
+    # Job-level, so a run the `if` skips never takes the single pending slot
+    # from a real sweep. A pending sweep replaced by a newer one is fine: each
+    # sweep lists every open PR afresh.
+    concurrency:
+      group: auto-merge-themes
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write

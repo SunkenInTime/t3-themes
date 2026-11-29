@@ -25,7 +25,7 @@ async function viewPr(number) {
         "view",
         String(number),
         "--json",
-        "number,title,isDraft,labels,createdAt,files,headRefOid,mergeable,author",
+        "number,title,state,isDraft,labels,createdAt,files,headRefOid,mergeable,author",
       ),
     );
     if (pr.mergeable !== "UNKNOWN") return pr;
@@ -33,7 +33,7 @@ async function viewPr(number) {
   }
   return JSON.parse(
     gh("pr", "view", String(number), "--json",
-      "number,title,isDraft,labels,createdAt,files,headRefOid,mergeable,author"),
+      "number,title,state,isDraft,labels,createdAt,files,headRefOid,mergeable,author"),
   );
 }
 
@@ -43,22 +43,23 @@ const prNumbers = JSON.parse(
 
 let merged = 0;
 
-// Returns the PRs skipped only for being inside the grace period.
+// Returns the single-theme-file PRs skipped for being inside the grace period.
 async function mergeEligible(numbers) {
   const tooNew = [];
   for (const number of numbers) {
     const pr = await viewPr(number);
     const skip = (reason) => console.log(`#${number}: skip — ${reason}`);
 
+    if (pr.state !== "OPEN") { skip(`state=${pr.state}`); continue; }
     if (pr.isDraft) { skip("draft"); continue; }
     if (pr.labels.some((label) => label.name === "hold")) { skip("hold label"); continue; }
-    if (Date.now() - Date.parse(pr.createdAt) < GRACE_MINUTES * 60_000) {
-      tooNew.push(pr);
-      skip("inside grace period"); continue;
-    }
     const paths = pr.files.map((file) => file.path);
     if (paths.length !== 1 || !/^themes\/[a-z0-9-]+\.json$/.test(paths[0])) {
       skip(`not a single theme file (${paths.join(", ") || "no files"})`); continue;
+    }
+    if (Date.now() - Date.parse(pr.createdAt) < GRACE_MINUTES * 60_000) {
+      tooNew.push(pr);
+      skip("inside grace period"); continue;
     }
     if (pr.mergeable !== "MERGEABLE") { skip(`mergeable=${pr.mergeable}`); continue; }
 
@@ -118,21 +119,24 @@ async function mergeEligible(numbers) {
 
 // A run triggered by Validate finishing usually lands inside a new PR's grace
 // period. Wait it out (at most GRACE_MINUTES) and try those PRs once more,
-// rather than leave them to the best-effort cron.
-const tooNew = await mergeEligible(prNumbers);
-if (tooNew.length > 0) {
-  const ready = Math.max(...tooNew.map((pr) => Date.parse(pr.createdAt))) + GRACE_MINUTES * 60_000;
-  const wait = Math.max(0, ready - Date.now()) + 5_000;
-  console.log(`waiting ${Math.round(wait / 1000)}s for ${tooNew.length} PR(s) to clear the grace period`);
-  await sleep(wait);
-  await mergeEligible(tooNew.map((pr) => pr.number));
-}
-
-if (merged > 0) {
-  // Merges made with GITHUB_TOKEN don't fire push-triggered workflows;
-  // workflow_dispatch is the documented exception, so kick screenshots here.
-  gh("workflow", "run", "build-demo-assets.yml");
-  console.log(`dispatched build-demo-assets for ${merged} merged theme(s)`);
-} else {
-  console.log("nothing to merge");
+// rather than leave them to the best-effort cron. The finally dispatches
+// screenshots even if a later gh call throws after a theme already merged.
+try {
+  const tooNew = await mergeEligible(prNumbers);
+  if (tooNew.length > 0) {
+    const ready = Math.max(...tooNew.map((pr) => Date.parse(pr.createdAt))) + GRACE_MINUTES * 60_000;
+    const wait = Math.max(0, ready - Date.now()) + 5_000;
+    console.log(`waiting ${Math.round(wait / 1000)}s for ${tooNew.length} PR(s) to clear the grace period`);
+    await sleep(wait);
+    await mergeEligible(tooNew.map((pr) => pr.number));
+  }
+} finally {
+  if (merged > 0) {
+    // Merges made with GITHUB_TOKEN don't fire push-triggered workflows;
+    // workflow_dispatch is the documented exception, so kick screenshots here.
+    gh("workflow", "run", "build-demo-assets.yml");
+    console.log(`dispatched build-demo-assets for ${merged} merged theme(s)`);
+  } else {
+    console.log("nothing to merge");
+  }
 }
