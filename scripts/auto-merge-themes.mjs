@@ -103,15 +103,21 @@ async function mergeEligible(numbers) {
     if (DENY.test(visible)) { skip("content screen — left for manual review"); continue; }
 
     try {
-      gh(
-        "pr", "comment", String(number), "--body",
-        "Auto-merging: single theme file, all checks green. Screenshots and a site deploy are on the way — your theme will be live at https://t3themes.com in ~10 minutes. Thanks for contributing! 🎨",
-      );
-      gh("pr", "merge", String(number), "--squash");
+      // Merge only the commit screened above; GitHub refuses if the head moved.
+      gh("pr", "merge", String(number), "--squash", "--match-head-commit", pr.headRefOid);
       console.log(`#${number}: merged (${paths[0]} by @${pr.author.login})`);
       merged += 1;
     } catch (error) {
       console.log(`#${number}: merge failed — ${error.message}`);
+      continue;
+    }
+    try {
+      gh(
+        "pr", "comment", String(number), "--body",
+        "Auto-merged: single theme file, all checks green. Screenshots and a site deploy are on the way — your theme will be live at https://t3themes.com in ~10 minutes. Thanks for contributing! 🎨",
+      );
+    } catch (error) {
+      console.log(`#${number}: comment failed — ${error.message}`);
     }
   }
   return tooNew;
