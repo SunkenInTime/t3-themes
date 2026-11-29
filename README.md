@@ -28,7 +28,7 @@ Rules enforced by CI on every PR:
   theme's author may modify or delete it later (maintainers can override with
   the `override-ownership` label).
 
-Merging is automatic too: a scheduled workflow merges any open theme PR that
+Merging is automatic too: a workflow merges any open theme PR that
 touches exactly one theme file with all checks green (maintainers can add the
 `hold` label to keep one open for manual review). After merge, CI screenshots
 the theme in the real app, publishes the assets, and redeploys the site —

@@ -132,7 +132,8 @@ in CI after merge).
 - CI re-runs the same validation; a green check means the theme imports
   cleanly into T3Code.
 
-Merging is automatic: a scheduled workflow (`auto-merge-themes.yml`, every 30
-minutes) merges open PRs that change exactly one theme file with all checks
-green. After merge, a workflow screenshots the theme inside the real T3Code
-app and redeploys the site with its gallery page — no human action required.
+Merging is automatic: a workflow (`auto-merge-themes.yml`) merges open PRs
+that change exactly one theme file with all checks green, once the PR is at
+least 10 minutes old. After merge, a workflow screenshots the theme inside
+the real T3Code app and redeploys the site with its gallery page — no human
+action required.
