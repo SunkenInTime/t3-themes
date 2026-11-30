@@ -1,7 +1,8 @@
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { useQuery } from "convex/react";
 import { anyApi } from "convex/server";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { sortThemes, type RankingSignals, type SortMode } from "../lib/ranking";
 import type { ThemeCardPreviewColors } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { ThemeWireframe } from "../vendor/t3code/components/settings/ThemeWireframe";
 import { LikeButtonInner, getSharedConvexClient } from "./LikeButton";
@@ -11,6 +12,7 @@ import { LikeButtonInner, getSharedConvexClient } from "./LikeButton";
 export type CardData = {
   id: string;
   label: string;
+  author?: string;
   byline: string;
   description?: string;
   modes: string;
@@ -22,7 +24,12 @@ export type CardData = {
   addedAt: number;
 };
 
-type Sort = "likes" | "new";
+type LikesState = {
+  counts: Record<string, number>;
+  likedThemeIds: string[];
+  recentActivity?: Record<string, number>;
+  activityHalfLifeMs?: number;
+};
 
 function normalizeSearchText(value: string): string {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -123,28 +130,24 @@ function Card({
 function Grid({
   themes,
   sort,
-  counts,
+  signals,
   likedThemeIds,
   hasConvex,
 }: {
   themes: CardData[];
-  sort: Sort;
-  counts: Record<string, number>;
+  sort: SortMode;
+  signals: RankingSignals;
   likedThemeIds: ReadonlySet<string>;
   hasConvex: boolean;
 }) {
-  const sorted = [...themes].sort((a, b) =>
-    sort === "likes"
-      ? (counts[b.id] ?? 0) - (counts[a.id] ?? 0) || b.addedAt - a.addedAt
-      : b.addedAt - a.addedAt,
-  );
+  const sorted = useMemo(() => sortThemes(themes, sort, signals), [themes, sort, signals]);
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {sorted.map((card) => (
         <Card
           key={card.id}
           card={card}
-          likes={counts[card.id]}
+          likes={signals.counts[card.id]}
           liked={likedThemeIds.has(card.id)}
           hasConvex={hasConvex}
         />
@@ -153,17 +156,31 @@ function Grid({
   );
 }
 
-function GridWithLikes({ themes, sort }: { themes: CardData[]; sort: Sort }) {
-  const state = useQuery(anyApi.likes.state, {}) as
-    | { counts: Record<string, number>; likedThemeIds: string[] }
-    | undefined;
-  const counts = state?.counts ?? {};
-  const likedThemeIds = new Set(state?.likedThemeIds ?? []);
+function GridWithLikes({
+  themes,
+  sort,
+  now,
+}: {
+  themes: CardData[];
+  sort: SortMode;
+  now: number;
+}) {
+  const state = useQuery(anyApi.likes.state, {}) as LikesState | undefined;
+  const signals = useMemo<RankingSignals>(
+    () => ({
+      counts: state?.counts ?? {},
+      recentActivity: state?.recentActivity,
+      activityHalfLifeMs: state?.activityHalfLifeMs,
+      now,
+    }),
+    [state, now],
+  );
+  const likedThemeIds = useMemo(() => new Set(state?.likedThemeIds ?? []), [state]);
   return (
     <Grid
       themes={themes}
       sort={sort}
-      counts={counts}
+      signals={signals}
       likedThemeIds={likedThemeIds}
       hasConvex
     />
@@ -171,17 +188,43 @@ function GridWithLikes({ themes, sort }: { themes: CardData[]; sort: Sort }) {
 }
 
 export default function CommunityGrid({ themes }: { themes: CardData[] }) {
-  const [sort, setSort] = useState<Sort>("likes");
+  const [sort, setSort] = useState<SortMode>("trending");
   const [query, setQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // Anchor `now` to the newest theme's timestamp during SSR/hydration so the
+  // initial render matches deterministically, then switch to wall-clock time on mount.
+  const maxAddedAt = useMemo(
+    () => themes.reduce((latest, card) => Math.max(latest, card.addedAt), 0),
+    [themes],
+  );
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [now, setNow] = useState(maxAddedAt);
+  useEffect(() => {
+    setMounted(true);
+    setNow(Date.now());
+    // A tab left open for days would keep ranking against its mount time. Catch
+    // up when the visitor comes back, but only after a real gap so a quick
+    // tab switch never reshuffles the grid.
+    const STALE_AFTER_MS = 60 * 60 * 1000;
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      setNow((prev) => (Date.now() - prev > STALE_AFTER_MS ? Date.now() : prev));
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
   const client = mounted ? getSharedConvexClient() : null;
-  const tokens = queryTokens(query);
-  const filteredThemes = themes.filter((card) => matchesSearch(card, tokens));
+  const tokens = useMemo(() => queryTokens(query), [query]);
+  const filteredThemes = useMemo(
+    () => themes.filter((card) => matchesSearch(card, tokens)),
+    [themes, tokens],
+  );
+  const emptySignals = useMemo<RankingSignals>(() => ({ counts: {}, now }), [now]);
+  const emptyLikedIds = useMemo(() => new Set<string>(), []);
   const hasSearchQuery = query.trim().length > 0;
 
-  const sortOptions: Array<{ key: Sort; label: string }> = [
+  const sortOptions: Array<{ key: SortMode; label: string }> = [
+    { key: "trending", label: "Trending" },
     { key: "likes", label: "Most liked" },
     { key: "new", label: "Newest" },
   ];
@@ -233,7 +276,7 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
               type="button"
               aria-pressed={sort === option.key}
               onClick={() => setSort(option.key)}
-              className={`rounded-full px-3 py-1 transition-colors ${
+              className={`rounded-full px-2.5 py-1 transition-colors sm:px-3 ${
                 sort === option.key
                   ? "bg-accent text-accent-foreground"
                   : "text-ink-muted hover:text-ink"
@@ -250,14 +293,14 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
         </p>
       ) : client ? (
         <ConvexAuthProvider client={client}>
-          <GridWithLikes themes={filteredThemes} sort={sort} />
+          <GridWithLikes themes={filteredThemes} sort={sort} now={now} />
         </ConvexAuthProvider>
       ) : (
         <Grid
           themes={filteredThemes}
           sort={sort}
-          counts={{}}
-          likedThemeIds={new Set()}
+          signals={emptySignals}
+          likedThemeIds={emptyLikedIds}
           hasConvex={false}
         />
       )}

@@ -3,6 +3,10 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 const THEME_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,47}$/;
+// Half-life for recent like momentum on the front page. Likes are aggregated in
+// log2-space so the query stays deterministic (no Date.now() on the server) and
+// the client evaluates exact exponential decay at its current timestamp.
+const ACTIVITY_HALF_LIFE_MS = 5 * 24 * 60 * 60 * 1000;
 
 export const toggle = mutation({
   args: { themeId: v.string() },
@@ -39,14 +43,36 @@ export const state = query({
     const userId = await getAuthUserId(ctx);
     const likes = await ctx.db.query("likes").collect();
     const counts: Record<string, number> = {};
+    const maxLikeTime: Record<string, number> = {};
     const likedThemeIds: string[] = [];
 
     for (const like of likes) {
       counts[like.themeId] = (counts[like.themeId] ?? 0) + 1;
+      const prevMax = maxLikeTime[like.themeId];
+      if (prevMax === undefined || like._creationTime > prevMax) {
+        maxLikeTime[like.themeId] = like._creationTime;
+      }
       if (like.userId === userId) likedThemeIds.push(like.themeId);
     }
 
-    return { counts, likedThemeIds };
+    const decayedAtMax: Record<string, number> = {};
+    for (const like of likes) {
+      const delta = (like._creationTime - maxLikeTime[like.themeId]!) / ACTIVITY_HALF_LIFE_MS;
+      decayedAtMax[like.themeId] = (decayedAtMax[like.themeId] ?? 0) + 2 ** delta;
+    }
+
+    const recentActivity: Record<string, number> = {};
+    for (const themeId of Object.keys(decayedAtMax)) {
+      recentActivity[themeId] =
+        maxLikeTime[themeId]! / ACTIVITY_HALF_LIFE_MS + Math.log2(decayedAtMax[themeId]!);
+    }
+
+    return {
+      counts,
+      likedThemeIds,
+      recentActivity,
+      activityHalfLifeMs: ACTIVITY_HALF_LIFE_MS,
+    };
   },
 });
 

@@ -7,7 +7,7 @@ for [T3Code](https://github.com/pingdotgg/t3code).
 
 Every theme is **photographed inside the real T3Code app** (light and dark),
 and every theme page embeds a **live, explorable T3Code demo** wearing that
-theme. Sort by likes or newest, sign in with GitHub to like, copy a theme's
+theme. Sort by trending, most liked, or newest, sign in with GitHub to like, copy a theme's
 JSON, and paste it into **Settings → Themes → Import theme**.
 
 ## Submit a theme
