@@ -202,6 +202,16 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
   useEffect(() => {
     setMounted(true);
     setNow(Date.now());
+    // A tab left open for days would keep ranking against its mount time. Catch
+    // up when the visitor comes back, but only after a real gap so a quick
+    // tab switch never reshuffles the grid.
+    const STALE_AFTER_MS = 60 * 60 * 1000;
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      setNow((prev) => (Date.now() - prev > STALE_AFTER_MS ? Date.now() : prev));
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
   const client = mounted ? getSharedConvexClient() : null;
   const tokens = useMemo(() => queryTokens(query), [query]);
