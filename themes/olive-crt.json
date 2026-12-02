@@ -2,6 +2,7 @@
   "version": 1,
   "id": "olive-crt",
   "name": "Olive CRT",
+  "author": "loukotal",
   "appearance": "dark",
   "colors": {
     "canvas": "oklch(0.241064 0.014289 131.794)",
