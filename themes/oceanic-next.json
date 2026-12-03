@@ -4,7 +4,7 @@
   "name": "Oceanic Next",
   "appearance": "dark",
   "author": "LinnJS",
-  "description": "Teal accent on deep blue-slate. Ported from mhartington's Oceanic Next for VS Code, inspired by the original Oceanic Next color scheme (github.com/voronianski/oceanic-next-color-scheme).",
+  "description": "Teal accent on deep blue-slate. Ported from mhartington's Oceanic Next for VS Code (MIT), inspired by the original Oceanic Next color scheme (github.com/voronianski/oceanic-next-color-scheme).",
   "colors": {
     "canvas": "#1b2b34",
     "chrome": "#1b2b34",
