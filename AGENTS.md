@@ -49,7 +49,7 @@ gracefully when they're absent, so most site work doesn't need them.
 
 - `effect` is pinned to the exact version t3code uses (currently `4.0.5`) —
   the vendored `themePalette.ts` depends on Effect v4 APIs. Do not bump it
-  independently. `gt-react` is pinned the same way (currently `11.4.18`, from
+  independently. `gt-react` is pinned the same way (currently `12.0.0-samsara.15`, from
   t3code's `apps/web/package.json`) for its `msg()` message strings.
 - The site styles itself with T3Code's `--app-theme-*` CSS variables (see
   `src/layouts/Layout.astro`); prefer the mapped Tailwind tokens
