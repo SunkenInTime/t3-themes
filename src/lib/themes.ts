@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { THEME_BACKGROUND_EXTENSIONS } from "./themeBackground";
 import type { ThemeCardPreviewColors, ThemePreviewRole } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { THEME_PREVIEW_ROLES } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import {
@@ -30,6 +31,8 @@ export type GalleryTheme = {
   sourcePath?: string;
   /** When the theme landed in the repo (ms epoch); 0 when unknown. */
   addedAt: number;
+  /** The image shipped beside the theme (themes/<id>.jpg), shown via `--theme-background-image`. */
+  background?: { url: string; fileName: string };
 };
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -106,6 +109,22 @@ const communityRaw = import.meta.glob<string>("../../themes/*.json", {
   import: "default",
 });
 
+// Vite copies each image into the build and hands back its URL. The extension
+// order is T3Code's, so when a theme somehow has two, the one T3Code uses wins.
+const backgroundUrls = import.meta.glob<string>("../../themes/*.{webp,png,jpg,jpeg}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+function backgroundOf(id: string): GalleryTheme["background"] {
+  for (const extension of THEME_BACKGROUND_EXTENSIONS) {
+    const fileName = `${id}.${extension}`;
+    const url = backgroundUrls[`../../themes/${fileName}`];
+    if (url) return { url, fileName };
+  }
+  return undefined;
+}
+
 export const officialThemes: GalleryTheme[] = OFFICIAL_DEFINITIONS.map((definition) => ({
   definition,
   official: true,
@@ -129,6 +148,7 @@ export const communityThemes: GalleryTheme[] = Object.entries(communityData)
       json: communityRaw[path] ?? serializeThemeFile(definition),
       sourcePath: `themes/${fileName}`,
       addedAt: addedAtOf(fileName),
+      background: backgroundOf(definition.id),
     } satisfies GalleryTheme;
   })
   .sort((a, b) => b.addedAt - a.addedAt);

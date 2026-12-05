@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { THEME_PREVIEW_ROLES } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { ThemeWireframe } from "../vendor/t3code/components/settings/ThemeWireframe";
 import {
@@ -10,7 +10,33 @@ import {
   type ThemeDefinition,
 } from "../vendor/t3code/themePalette";
 import LivePreview from "./LivePreview";
+import {
+  IMAGE_SIGNATURE_BYTES,
+  sniffImageFormat,
+  themeBackgroundExtension,
+  themeBackgroundProblem,
+  themeCssUsesBackground,
+  type ImageFormat,
+} from "../lib/themeBackground";
 import { themeSubmissionLink } from "../lib/themeSubmission";
+
+const UPLOAD_URL = "https://github.com/SunkenInTime/t3-themes/upload/main/themes";
+const BACKGROUND_CSS_EXAMPLE =
+  '[data-workspace-area="conversation"] { background: var(--theme-background-image) center / cover no-repeat; }';
+
+type Background =
+  | { stage: "none" }
+  | { stage: "invalid"; error: string }
+  | { stage: "valid"; file: File; format: ImageFormat; url: string };
+
+function saveFile(contents: Blob, fileName: string): void {
+  const url = URL.createObjectURL(contents);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
 
 const GITHUB_USERNAME = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
 
@@ -54,6 +80,25 @@ export default function SubmitFlow({
   const [author, setAuthor] = useState("");
   const [description, setDescription] = useState("");
   const [copied, setCopied] = useState(false);
+  const [background, setBackground] = useState<Background>({ stage: "none" });
+
+  // The preview's blob URL lives as long as the image is attached.
+  useEffect(() => {
+    if (background.stage !== "valid") return;
+    return () => URL.revokeObjectURL(background.url);
+  }, [background]);
+
+  const attachBackground = async (file: File | undefined) => {
+    if (!file) return;
+    const head = new Uint8Array(await file.slice(0, IMAGE_SIGNATURE_BYTES).arrayBuffer());
+    const problem = themeBackgroundProblem(null, head, file.size);
+    const format = sniffImageFormat(head);
+    if (problem || !format) {
+      setBackground({ stage: "invalid", error: `${file.name} ${problem}` });
+      return;
+    }
+    setBackground({ stage: "valid", file, format, url: URL.createObjectURL(file) });
+  };
 
   const draft: Draft = useMemo(() => {
     if (!source.trim()) return { stage: "empty" };
@@ -94,9 +139,20 @@ export default function SubmitFlow({
 
   const authorValid = GITHUB_USERNAME.test(author);
   const descriptionValid = description.length <= 200;
+  const backgroundFileName =
+    draft.stage === "valid" && background.stage === "valid"
+      ? `${draft.id}.${themeBackgroundExtension(background.format)}`
+      : null;
+  // CI rejects an image the theme's CSS never shows.
+  const backgroundUnused =
+    draft.stage === "valid" &&
+    background.stage === "valid" &&
+    !themeCssUsesBackground(draft.definition.css);
 
   const submission = useMemo(() => {
-    if (draft.stage !== "valid" || !authorValid || !descriptionValid) return null;
+    if (draft.stage !== "valid" || !authorValid || !descriptionValid || backgroundUnused) {
+      return null;
+    }
     const { raw, id } = draft;
     const ordered: Record<string, unknown> = {
       version: 1,
@@ -116,7 +172,7 @@ export default function SubmitFlow({
     };
     const json = `${JSON.stringify(ordered, null, 2)}\n`;
     return { json, ...themeSubmissionLink(draft.fileName, json) };
-  }, [draft, author, description, authorValid, descriptionValid]);
+  }, [draft, author, description, authorValid, descriptionValid, backgroundUnused]);
 
   const readFile = (file: File | undefined) => {
     if (!file) return;
@@ -175,13 +231,74 @@ export default function SubmitFlow({
             </h2>
             <ThemeWireframe className="aspect-[16/7] max-w-xl" panes={[...previewPanes(draft.definition)]} />
             {demoReady && (
-              <LivePreview definition={draft.definition} official={false} />
+              <LivePreview
+                definition={draft.definition}
+                official={false}
+                background={background.stage === "valid" ? background.url : null}
+              />
             )}
           </section>
 
           <section className="max-w-xl">
+            <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-ink-muted">
+              3 · Background image (optional)
+            </h2>
+            <p className="mb-3 text-sm text-ink-muted">
+              A JPEG, PNG or WebP of up to 16 MB. T3Code saves it beside the theme, and your
+              CSS decides where it shows with{" "}
+              <span className="font-mono text-xs text-ink">var(--theme-background-image)</span>.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="cursor-pointer rounded-full border border-border/60 px-4 py-1.5 text-sm text-ink transition-colors hover:border-border">
+                {background.stage === "valid" ? "Replace image" : "Choose image"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) => {
+                    void attachBackground(event.target.files?.[0]);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+              {background.stage !== "none" && (
+                <button
+                  type="button"
+                  onClick={() => setBackground({ stage: "none" })}
+                  className="text-sm text-ink-muted underline transition-colors hover:text-ink"
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+            <div className="mt-2 text-sm" aria-live="polite">
+              {background.stage === "invalid" && <p className="text-ink">✗ {background.error}</p>}
+              {background.stage === "valid" && (
+                <div className="flex items-center gap-3">
+                  <img
+                    src={background.url}
+                    alt=""
+                    className="h-12 w-20 rounded-md border border-border/60 object-cover"
+                  />
+                  <p className="text-ink-muted">
+                    ✓ {(background.file.size / (1024 * 1024)).toFixed(1)} MB — it will live at{" "}
+                    <span className="font-mono text-xs">themes/{backgroundFileName}</span>
+                  </p>
+                </div>
+              )}
+              {backgroundUnused && (
+                <p className="mt-2 text-ink">
+                  ✗ Your theme's CSS never uses the image, so T3Code wouldn't show it. Add a
+                  rule to the theme's <span className="font-mono text-xs">css</span> such as{" "}
+                  <span className="font-mono text-xs">{BACKGROUND_CSS_EXAMPLE}</span>
+                </p>
+              )}
+            </div>
+          </section>
+
+          <section className="max-w-xl">
             <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
-              3 · Credit
+              4 · Credit
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
@@ -216,8 +333,27 @@ export default function SubmitFlow({
 
           <section>
             <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
-              4 · Open the pull request
+              5 · Open the pull request
             </h2>
+            {backgroundFileName && background.stage === "valid" ? (
+              <BackgroundSubmission
+                ready={submission !== null}
+                files={[
+                  {
+                    fileName: `${draft.id}.json`,
+                    save: () =>
+                      submission &&
+                      saveFile(
+                        new Blob([submission.json], { type: "application/json" }),
+                        `${draft.id}.json`,
+                      ),
+                  },
+                  { fileName: backgroundFileName, save: () => saveFile(background.file, backgroundFileName) },
+                ]}
+                authorValid={authorValid}
+              />
+            ) : (
+            <>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={submission?.url}
@@ -262,9 +398,68 @@ export default function SubmitFlow({
               once merged, your theme is photographed in the real app and deployed
               automatically.
             </p>
+            </>
+            )}
           </section>
         </>
       )}
     </div>
+  );
+}
+
+// GitHub can't prefill an image through a link, so a theme with one goes up
+// through the upload page instead: both files in one commit, one pull request.
+// One button per file: browsers hold back a second download started by the same click.
+function BackgroundSubmission({
+  ready,
+  files,
+  authorValid,
+}: {
+  ready: boolean;
+  files: [{ fileName: string; save: () => void }, { fileName: string; save: () => void }];
+  authorValid: boolean;
+}) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-3">
+        {files.map(({ fileName, save }) => (
+          <button
+            key={fileName}
+            type="button"
+            disabled={!ready}
+            onClick={save}
+            className={`rounded-full px-5 py-2 font-mono text-xs font-medium transition-opacity ${
+              ready
+                ? "bg-accent text-accent-foreground hover:opacity-90"
+                : "border border-border/60 text-ink-muted opacity-50"
+            }`}
+          >
+            ↓ {fileName}
+          </button>
+        ))}
+        <a
+          href={ready ? UPLOAD_URL : undefined}
+          rel="noopener"
+          target="_blank"
+          aria-disabled={!ready}
+          className={`rounded-full border border-border/60 px-5 py-2 text-sm transition-colors ${
+            ready ? "text-ink hover:border-border" : "pointer-events-none text-ink-muted opacity-50"
+          }`}
+        >
+          Open GitHub's upload page
+        </a>
+        {!authorValid && (
+          <span className="text-sm text-ink-muted">Enter your GitHub username to continue.</span>
+        )}
+      </div>
+      <p className="mt-3 max-w-xl text-sm text-ink-muted">
+        Download both files, then drop them together onto
+        GitHub's upload page for the <span className="font-mono text-xs">themes</span> folder.
+        Keep their names. Sign in, click <span className="text-ink">Propose changes</span>, then{" "}
+        <span className="text-ink">Create pull request</span>. A maintainer looks at themes with
+        images before merging; once merged, your theme is photographed in the real app and
+        deployed automatically.
+      </p>
+    </>
   );
 }

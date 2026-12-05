@@ -14,7 +14,9 @@ ThemeFile v1 format plus `author`/`description` fields, filename matching the
 
 ## Repo map
 
-- `themes/` — theme JSON files (the content of the gallery)
+- `themes/` — theme JSON files (the content of the gallery), plus optional
+  background images beside them (`<id>.jpg`/`.png`/`.webp`; rules in
+  `src/lib/themeBackground.ts`)
 - `src/vendor/t3code/` — files vendored verbatim from the t3code repo, synced
   daily by `.github/workflows/sync-vendor.yml`. **Never edit by hand**, except
   the local shims `lib/utils.ts`, `ThemePreviewCircles.ts`,

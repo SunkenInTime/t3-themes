@@ -1,10 +1,19 @@
 // Validates every file in themes/ with T3Code's own parser (vendored), plus
 // gallery-specific rules: id must match the filename, ids must be unique, and
-// the optional author/description metadata must be well-formed.
+// the optional author/description metadata must be well-formed. A theme may
+// also ship one background image beside it (themes/<id>.jpg), checked here
+// against T3Code's rules: JPEG, PNG or WebP, contents matching the name, 16 MB.
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { open, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  IMAGE_SIGNATURE_BYTES,
+  THEME_BACKGROUND_EXTENSIONS,
+  isThemeBackgroundExtension,
+  themeBackgroundProblem,
+  themeCssUsesBackground,
+} from "../src/lib/themeBackground";
 import { themeSubmissionLink } from "../src/lib/themeSubmission";
 import { THEME_CSS_MAX_LENGTH } from "../src/vendor/t3code/shims/contracts";
 import { themeCssLoadsRemoteFiles } from "../src/vendor/t3code/shared/themeCss";
@@ -68,9 +77,28 @@ function validateColorParserCompatibility(): void {
   );
 }
 
-const entries = (await readdir(themesDir)).filter((name) => name.endsWith(".json")).sort();
+function validateBackgroundRules(): void {
+  const bytes = (...values: number[]) => Uint8Array.from(values);
+  const jpeg = bytes(0xff, 0xd8, 0xff, 0xe0);
+  const png = bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a);
+  const webp = new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 ");
+  assert.equal(themeBackgroundProblem("jpg", jpeg, 1024), null);
+  assert.equal(themeBackgroundProblem("jpeg", jpeg, 1024), null);
+  assert.equal(themeBackgroundProblem("png", png, 1024), null);
+  assert.equal(themeBackgroundProblem("webp", webp, 1024), null);
+  assert.match(themeBackgroundProblem("gif", new TextEncoder().encode("GIF89a"), 10) ?? "", /not \.gif/);
+  assert.match(themeBackgroundProblem("jpg", png, 1024) ?? "", /PNG image named \.jpg/);
+  assert.match(themeBackgroundProblem("png", bytes(1, 2, 3, 4), 1024) ?? "", /not a real PNG/);
+  assert.match(themeBackgroundProblem("webp", webp, 16 * 1024 * 1024 + 1) ?? "", /16 MB or smaller/);
+  assert.equal(themeCssUsesBackground("a { background: var(--theme-background-image) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: red }"), false);
+}
+
+const allEntries = (await readdir(themesDir)).sort();
+const entries = allEntries.filter((name) => name.endsWith(".json"));
 const errors: string[] = [];
 const seenIds = new Set<string>();
+const cssUsesBackground = new Map<string, boolean>();
 
 const smallSubmission = themeSubmissionLink("themes/small.json", '{"name":"Small"}');
 assert.equal(new URL(smallSubmission.url).searchParams.get("value"), '{"name":"Small"}');
@@ -85,6 +113,11 @@ try {
 } catch (cause) {
   errors.push(`T3Code color parser compatibility check failed: ${(cause as Error).message}`);
 }
+try {
+  validateBackgroundRules();
+} catch (cause) {
+  errors.push(`Background image rule check failed: ${(cause as Error).message}`);
+}
 
 for (const fileName of entries) {
   const label = `themes/${fileName}`;
@@ -95,6 +128,10 @@ for (const fileName of entries) {
     errors.push(`${label}: not valid JSON (${(cause as Error).message})`);
     continue;
   }
+  cssUsesBackground.set(
+    fileName.slice(0, -".json".length),
+    themeCssUsesBackground((data as Record<string, unknown> | null)?.css),
+  );
 
   let themeId: string;
   try {
@@ -128,10 +165,65 @@ for (const fileName of entries) {
   }
 }
 
+// Everything else in themes/ must be one theme's background image.
+const backgroundsById = new Map<string, string[]>();
+for (const fileName of allEntries) {
+  if (fileName.endsWith(".json")) continue;
+  const label = `themes/${fileName}`;
+  const dot = fileName.lastIndexOf(".");
+  const id = dot > 0 ? fileName.slice(0, dot) : fileName;
+  const extension = dot > 0 ? fileName.slice(dot + 1) : "";
+  if (!isThemeBackgroundExtension(extension)) {
+    errors.push(
+      `${label}: themes/ holds only theme files (<id>.json) and background images (<id>.jpg, .jpeg, .png or .webp)` +
+        (/^(jpe?g|png|webp)$/i.test(extension) ? `; rename it to end in .${extension.toLowerCase()}` : ""),
+    );
+    continue;
+  }
+  const filePath = path.join(themesDir, fileName);
+  const { size, isFile } = await stat(filePath).then((info) => ({ size: info.size, isFile: info.isFile() }));
+  if (!isFile) {
+    errors.push(`${label}: must be a regular file`);
+    continue;
+  }
+  const handle = await open(filePath, "r");
+  const head = new Uint8Array(IMAGE_SIGNATURE_BYTES);
+  try {
+    await handle.read(head, 0, IMAGE_SIGNATURE_BYTES, 0);
+  } finally {
+    await handle.close();
+  }
+  const problem = themeBackgroundProblem(extension, head, size);
+  if (problem) errors.push(`${label}: ${problem}`);
+  if (!cssUsesBackground.has(id)) {
+    errors.push(`${label}: background images go beside their theme; there is no themes/${id}.json`);
+  } else if (!cssUsesBackground.get(id)) {
+    errors.push(
+      `${label}: the theme's "css" never uses var(--theme-background-image), so T3Code would never show this image. ` +
+        `For example: [data-workspace-area="conversation"] { background: var(--theme-background-image) center / cover no-repeat; }`,
+    );
+  }
+  backgroundsById.set(id, [...(backgroundsById.get(id) ?? []), fileName]);
+}
+for (const [id, files] of backgroundsById) {
+  if (files.length > 1) {
+    const used = THEME_BACKGROUND_EXTENSIONS.map((extension) => `${id}.${extension}`).find((name) =>
+      files.includes(name),
+    );
+    errors.push(
+      `themes/${id}: a theme has one background image, found ${files.join(", ")}. T3Code would only use ${used}; delete the others.`,
+    );
+  }
+}
+
 if (errors.length > 0) {
   console.error(`✗ ${errors.length} problem(s) found:\n`);
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
 
-console.log(`✓ ${entries.length} theme file(s) valid`);
+const backgroundCount = backgroundsById.size;
+console.log(
+  `✓ ${entries.length} theme file(s) valid` +
+    (backgroundCount > 0 ? `, ${backgroundCount} with a background image` : ""),
+);

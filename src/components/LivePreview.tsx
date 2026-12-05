@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { setDemoThemeBackground } from "../lib/themeBackground";
 import {
   getThemeModes,
   type ThemeAppearance,
@@ -39,12 +40,23 @@ function installTheme(definition: ThemeDefinition, official: boolean, mode: Them
 export default function LivePreview({
   definition,
   official,
+  background = null,
 }: {
   definition: ThemeDefinition;
   official: boolean;
+  /** URL of the theme's background image. The demo has no T3Code server to publish
+   * it, so it is set on the running app directly, as T3Code would set it. */
+  background?: string | null;
 }) {
   const modes = getThemeModes(definition);
   const [ready, setReady] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const applyBackground = useCallback(() => {
+    const doc = frame.current?.contentDocument;
+    if (doc) setDemoThemeBackground(doc, definition.id, background);
+  }, [definition.id, background]);
+  // Covers a background picked after the frame loaded (the submit page).
+  useEffect(applyBackground, [applyBackground]);
   const [mode, setMode] = useState<ThemeAppearance>(definition.appearance);
 
   // The page only mounts this island when the build contains the demo
@@ -103,6 +115,8 @@ export default function LivePreview({
         )}
       </div>
       <iframe
+        ref={frame}
+        onLoad={applyBackground}
         src={DEMO_URL}
         title={`T3Code demo with the ${definition.label} theme`}
         loading="lazy"

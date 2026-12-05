@@ -1,5 +1,6 @@
 ---
 import CopyJsonButton from "../../components/CopyJsonButton";
+import DownloadThemeFiles from "../../components/DownloadThemeFiles";
 import LikeButton from "../../components/LikeButton";
 import LivePreview from "../../components/LivePreview";
 import Layout from "../../layouts/Layout.astro";
@@ -76,16 +77,28 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
         }
       </p>
       {theme.description && <p class="mt-2 max-w-xl text-ink-muted">{theme.description}</p>}
-      {
-        definition.css && (
-          <a
-            href="#custom-css"
-            class="mt-3 inline-block rounded-full border border-border/60 px-2.5 py-0.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink"
-          >
-            custom CSS
-          </a>
-        )
-      }
+      <div class="flex flex-wrap gap-2">
+        {
+          definition.css && (
+            <a
+              href="#custom-css"
+              class="mt-3 inline-block rounded-full border border-border/60 px-2.5 py-0.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink"
+            >
+              custom CSS
+            </a>
+          )
+        }
+        {
+          theme.background && (
+            <a
+              href="#install"
+              class="mt-3 inline-block rounded-full border border-border/60 px-2.5 py-0.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink"
+            >
+              background image
+            </a>
+          )
+        }
+      </div>
     </div>
     <div class="flex items-center gap-3">
       <LikeButton client:load themeId={definition.id} />
@@ -99,7 +112,12 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
   </p>
 
   {demoAvailable() && (
-    <LivePreview client:load definition={definition} official={theme.official} />
+    <LivePreview
+      client:load
+      definition={definition}
+      official={theme.official}
+      background={theme.background?.url ?? null}
+    />
   )}
 
   <!-- The live preview is the visual; wireframes only fill in on builds
@@ -120,15 +138,44 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
     )
   }
 
-  <section class="mt-10">
+  <section id="install" class="mt-10 scroll-mt-6">
     <h2 class="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
       How to install
     </h2>
-    <ol class="list-inside list-decimal space-y-1 text-sm text-ink-muted">
-      <li>Copy the theme JSON with the button above.</li>
-      <li>In T3Code, open <span class="text-ink">Settings → Themes → Import theme</span>.</li>
-      <li>Paste the JSON and confirm.</li>
-    </ol>
+    {
+      theme.background ? (
+        <>
+          <p class="mb-3 max-w-2xl text-sm text-ink-muted">
+            This theme comes with a background image. Importing the JSON in T3Code gives
+            you the colors and CSS without the image, so install it as a file instead:
+          </p>
+          <ol class="list-inside list-decimal space-y-2 text-sm text-ink-muted">
+            <li>
+              Download both files:
+              <div class="mt-2">
+                <DownloadThemeFiles
+                  client:load
+                  json={theme.json}
+                  jsonFileName={`${definition.id}.json`}
+                  background={theme.background}
+                />
+              </div>
+            </li>
+            <li>
+              Save them side by side in <span class="font-mono text-xs text-ink">~/.t3/userdata/themes/</span>{" "}
+              on the machine that runs T3Code, keeping their names.
+            </li>
+            <li>In T3Code, pick <span class="text-ink">{definition.label}</span> in <span class="text-ink">Settings → Appearance</span>.</li>
+          </ol>
+        </>
+      ) : (
+        <ol class="list-inside list-decimal space-y-1 text-sm text-ink-muted">
+          <li>Copy the theme JSON with the button above.</li>
+          <li>In T3Code, open <span class="text-ink">Settings → Themes → Import theme</span>.</li>
+          <li>Paste the JSON and confirm.</li>
+        </ol>
+      )
+    }
     {
       theme.sourcePath && (
         <p class="mt-3 font-mono text-xs text-ink-muted">
