@@ -10,11 +10,15 @@ backs the (anonymous) like buttons.
 [`docs/contributing-a-theme.md`](docs/contributing-a-theme.md) and follow it
 exactly.** Short version: one new file `themes/<id>.json` in T3Code's
 ThemeFile v1 format plus `author`/`description` fields, filename matching the
-`id`, then `npm run validate` must pass. Touch nothing else in that PR.
+`id`, then `npm run validate` must pass. A theme may also ship one background
+image beside it (`themes/<id>.jpg`, `.jpeg`, `.png` or `.webp`); see the doc. Touch
+nothing else in that PR.
 
 ## Repo map
 
-- `themes/` — theme JSON files (the content of the gallery)
+- `themes/` — theme JSON files (the content of the gallery), plus optional
+  background images beside them (`<id>.jpg`/`.png`/`.webp`; rules in
+  `src/lib/themeBackground.ts`)
 - `src/vendor/t3code/` — files vendored verbatim from the t3code repo, synced
   daily by `.github/workflows/sync-vendor.yml`. **Never edit by hand**, except
   the local shims `lib/utils.ts`, `ThemePreviewCircles.ts`,

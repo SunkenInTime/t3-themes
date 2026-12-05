@@ -5,7 +5,8 @@ validates your JSON with the app's own parser, previews it in the real T3Code
 UI, and opens a prefilled pull request. The rest of this document is the
 underlying contract, written to be followed exactly by a coding agent (or a
 human who prefers doing it by hand). A theme contribution touches **one new
-file** and nothing else.
+file** and nothing else, or two when the theme ships a
+[background image](#background-image-optional).
 
 ## What a theme is
 
@@ -106,6 +107,41 @@ The easiest way to produce a complete palette is inside T3Code itself:
 Settings → Themes → Create theme (guided editor) or Import theme (accepts
 VS Code theme JSON), then export and paste the result here.
 
+## Background image (optional)
+
+T3Code lets a theme ship one full-size background image, saved beside the
+theme file: `themes/<id>.jpg` beside `themes/<id>.json`. The theme's `css`
+decides where it shows by reading the `--theme-background-image` variable,
+which T3Code sets to the image:
+
+```css
+[data-workspace-area="conversation"] {
+  background: var(--theme-background-image) center / cover no-repeat;
+}
+```
+
+| Rule | |
+| --- | --- |
+| Name | `<id>.jpg`, `<id>.jpeg`, `<id>.png` or `<id>.webp`, where `<id>` is the theme's `id`. Lowercase extension. |
+| Format | A real JPEG, PNG or WebP. CI reads the file's first bytes, so a PNG renamed to `.jpg` fails: give it the extension of what it is. |
+| Size | 16 MB or smaller (16,777,216 bytes). T3Code skips larger files. Aim for well under that; the gallery serves the file to every visitor. |
+| Count | One image per theme. |
+| Intact | `npm run check-css` decodes the image in Chromium; a damaged file fails. |
+| CSS | The theme's `css` must use `var(--theme-background-image)`, or the image never shows and CI rejects it. |
+| Colors | A theme with an image is installed as a file in T3Code's themes folder, which reads it more strictly than Import: top-level `canvas` and `accent`, if set, must be hex (`#1a1b26`), and every color value 64 characters or fewer. The id must not be `t3-code`. T3Code reads no `syntax` colors from theme files, so those are lost on that install path. |
+
+Do not embed the image in `css` as a `data:` URL; it eats the 100,000
+character budget. The gallery's live preview and screenshots show the image
+the way T3Code does. On the theme's page, visitors download both files and
+save them in T3Code's themes folder (`~/.t3/userdata/themes/`), because
+importing JSON in T3Code's settings carries no image. On
+[t3themes.com/submit](https://t3themes.com/submit), attach the image after
+pasting the JSON; it walks you through uploading both files from your fork.
+
+A theme with an image is a two-file PR, so it does not merge automatically:
+a maintainer looks at the image first. Only the theme's author may add,
+change or remove its image (the same `ownership` check as the JSON).
+
 ## Validate before opening a PR
 
 ```bash
@@ -122,7 +158,8 @@ in CI after merge).
 ## Open the PR
 
 - One theme per pull request.
-- The diff must contain only the new `themes/<id>.json` file. Do not modify
+- The diff must contain only the new `themes/<id>.json` file, plus its
+  background image if it has one. Do not modify
   `src/vendor/` (synced from upstream), other themes, or site code in the same
   PR.
 - Ownership is enforced by CI: the `author` field of a new theme must be the
@@ -134,6 +171,6 @@ in CI after merge).
 
 Merging is automatic: a workflow (`auto-merge-themes.yml`) merges open PRs
 that change exactly one theme file with all checks green, once the PR is at
-least 10 minutes old. After merge, a workflow screenshots the theme inside
+least 10 minutes old. PRs with a background image wait for a maintainer. After merge, a workflow screenshots the theme inside
 the real T3Code app and redeploys the site with its gallery page — no human
 action required.
