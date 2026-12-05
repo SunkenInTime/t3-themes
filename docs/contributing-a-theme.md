@@ -138,8 +138,8 @@ importing JSON in T3Code's settings carries no image. On
 [t3themes.com/submit](https://t3themes.com/submit), attach the image after
 pasting the JSON; it walks you through uploading both files from your fork.
 
-A theme with an image is a two-file PR, so it does not merge automatically:
-a maintainer looks at the image first. Only the theme's author may add,
+A theme with its image merges automatically like any other theme, as long
+as the PR holds just those two files. Only the theme's author may add,
 change or remove its image (the same `ownership` check as the JSON).
 
 ## Validate before opening a PR
@@ -170,7 +170,8 @@ in CI after merge).
   cleanly into T3Code.
 
 Merging is automatic: a workflow (`auto-merge-themes.yml`) merges open PRs
-that change exactly one theme file with all checks green, once the PR is at
-least 10 minutes old. PRs with a background image wait for a maintainer. After merge, a workflow screenshots the theme inside
+that change exactly one theme file, optionally with its background image,
+with all checks green, once the PR is at least 10 minutes old. After merge,
+a workflow screenshots the theme inside
 the real T3Code app and redeploys the site with its gallery page — no human
 action required.
