@@ -10,7 +10,9 @@ backs the (anonymous) like buttons.
 [`docs/contributing-a-theme.md`](docs/contributing-a-theme.md) and follow it
 exactly.** Short version: one new file `themes/<id>.json` in T3Code's
 ThemeFile v1 format plus `author`/`description` fields, filename matching the
-`id`, then `npm run validate` must pass. Touch nothing else in that PR.
+`id`, then `npm run validate` must pass. A theme may also ship one background
+image beside it (`themes/<id>.jpg`, `.png` or `.webp`); see the doc. Touch
+nothing else in that PR.
 
 ## Repo map
 

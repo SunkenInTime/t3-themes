@@ -20,7 +20,7 @@ import {
 } from "../lib/themeBackground";
 import { themeSubmissionLink } from "../lib/themeSubmission";
 
-const UPLOAD_URL = "https://github.com/SunkenInTime/t3-themes/upload/main/themes";
+const GALLERY_REPO = "https://github.com/SunkenInTime/t3-themes";
 const BACKGROUND_CSS_EXAMPLE =
   '[data-workspace-area="conversation"] { background: var(--theme-background-image) center / cover no-repeat; }';
 
@@ -150,7 +150,9 @@ export default function SubmitFlow({
     !themeCssUsesBackground(draft.definition.css);
 
   const submission = useMemo(() => {
-    if (draft.stage !== "valid" || !authorValid || !descriptionValid || backgroundUnused) {
+    // A failed attachment must be fixed or removed, not silently left out of the PR.
+    const backgroundBlocks = background.stage === "invalid" || backgroundUnused;
+    if (draft.stage !== "valid" || !authorValid || !descriptionValid || backgroundBlocks) {
       return null;
     }
     const { raw, id } = draft;
@@ -172,7 +174,7 @@ export default function SubmitFlow({
     };
     const json = `${JSON.stringify(ordered, null, 2)}\n`;
     return { json, ...themeSubmissionLink(draft.fileName, json) };
-  }, [draft, author, description, authorValid, descriptionValid, backgroundUnused]);
+  }, [draft, author, description, authorValid, descriptionValid, background.stage, backgroundUnused]);
 
   const readFile = (file: File | undefined) => {
     if (!file) return;
@@ -350,7 +352,7 @@ export default function SubmitFlow({
                   },
                   { fileName: backgroundFileName, save: () => saveFile(background.file, backgroundFileName) },
                 ]}
-                authorValid={authorValid}
+                author={authorValid ? author : null}
               />
             ) : (
             <>
@@ -382,10 +384,16 @@ export default function SubmitFlow({
               >
                 {copied ? "Copied ✓" : "Copy final JSON"}
               </button>
-              {!authorValid && (
+              {!authorValid ? (
                 <span className="text-sm text-ink-muted">
                   Enter your GitHub username to continue.
                 </span>
+              ) : (
+                background.stage === "invalid" && (
+                  <span className="text-sm text-ink-muted">
+                    Replace or remove the background image to continue.
+                  </span>
+                )
               )}
             </div>
             <p className="mt-3 max-w-xl text-sm text-ink-muted">
@@ -407,58 +415,75 @@ export default function SubmitFlow({
   );
 }
 
-// GitHub can't prefill an image through a link, so a theme with one goes up
-// through the upload page instead: both files in one commit, one pull request.
+// GitHub can't prefill an image through a link, and its upload page needs push
+// access, so a theme with an image goes up through the contributor's fork:
+// both files in one commit there, then one pull request back to the gallery.
 // One button per file: browsers hold back a second download started by the same click.
 function BackgroundSubmission({
   ready,
   files,
-  authorValid,
+  author,
 }: {
   ready: boolean;
   files: [{ fileName: string; save: () => void }, { fileName: string; save: () => void }];
-  authorValid: boolean;
+  /** The contributor's GitHub username, once valid. */
+  author: string | null;
 }) {
+  const link = (href: string, label: string) => (
+    <a
+      href={ready ? href : undefined}
+      rel="noopener"
+      target="_blank"
+      aria-disabled={!ready}
+      className={`underline transition-colors ${ready ? "text-ink hover:opacity-80" : "pointer-events-none"}`}
+    >
+      {label}
+    </a>
+  );
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
-        {files.map(({ fileName, save }) => (
-          <button
-            key={fileName}
-            type="button"
-            disabled={!ready}
-            onClick={save}
-            className={`rounded-full px-5 py-2 font-mono text-xs font-medium transition-opacity ${
-              ready
-                ? "bg-accent text-accent-foreground hover:opacity-90"
-                : "border border-border/60 text-ink-muted opacity-50"
-            }`}
-          >
-            ↓ {fileName}
-          </button>
-        ))}
-        <a
-          href={ready ? UPLOAD_URL : undefined}
-          rel="noopener"
-          target="_blank"
-          aria-disabled={!ready}
-          className={`rounded-full border border-border/60 px-5 py-2 text-sm transition-colors ${
-            ready ? "text-ink hover:border-border" : "pointer-events-none text-ink-muted opacity-50"
-          }`}
-        >
-          Open GitHub's upload page
-        </a>
-        {!authorValid && (
-          <span className="text-sm text-ink-muted">Enter your GitHub username to continue.</span>
-        )}
-      </div>
+      <ol className="max-w-xl list-inside list-decimal space-y-3 text-sm text-ink-muted">
+        <li>
+          Download both files. Keep their names.
+          <div className="mt-2 flex flex-wrap gap-2">
+            {files.map(({ fileName, save }) => (
+              <button
+                key={fileName}
+                type="button"
+                disabled={!ready}
+                onClick={save}
+                className={`rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-opacity ${
+                  ready
+                    ? "bg-accent text-accent-foreground hover:opacity-90"
+                    : "border border-border/60 text-ink-muted opacity-50"
+                }`}
+              >
+                ↓ {fileName}
+              </button>
+            ))}
+          </div>
+        </li>
+        <li>
+          {link(`${GALLERY_REPO}/fork`, "Fork the gallery")} on GitHub, unless you already have a
+          fork.
+        </li>
+        <li>
+          Drop both files onto{" "}
+          {link(`https://github.com/${author ?? ""}/t3-themes/upload/main/themes`, "your fork's upload page")}{" "}
+          for the <span className="font-mono text-xs">themes</span> folder and commit them.
+        </li>
+        <li>
+          {link(`${GALLERY_REPO}/compare/main...${author ?? ""}:t3-themes:main`, "Open the pull request")}{" "}
+          from your fork. If you named your fork something other than t3-themes, use GitHub's{" "}
+          <span className="text-ink">Contribute → Open pull request</span> button on it instead.
+        </li>
+      </ol>
+      {!author && (
+        <p className="mt-3 text-sm text-ink-muted">Enter your GitHub username to continue.</p>
+      )}
       <p className="mt-3 max-w-xl text-sm text-ink-muted">
-        Download both files, then drop them together onto
-        GitHub's upload page for the <span className="font-mono text-xs">themes</span> folder.
-        Keep their names. Sign in, click <span className="text-ink">Propose changes</span>, then{" "}
-        <span className="text-ink">Create pull request</span>. A maintainer looks at themes with
-        images before merging; once merged, your theme is photographed in the real app and
-        deployed automatically.
+        CI re-checks everything. A maintainer looks at themes with images before merging; once
+        merged, your theme is photographed in the real app and deployed automatically.
       </p>
     </>
   );

@@ -167,6 +167,11 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
             </li>
             <li>In T3Code, pick <span class="text-ink">{definition.label}</span> in <span class="text-ink">Settings → Appearance</span>.</li>
           </ol>
+          <p class="mt-3 max-w-2xl text-sm text-ink-muted">
+            Already imported it with <span class="text-ink">Copy theme JSON</span>? Delete that
+            copy in <span class="text-ink">Settings → Themes</span> first: T3Code prefers a saved
+            copy over the file and shows the saved copy without the image.
+          </p>
         </>
       ) : (
         <ol class="list-inside list-decimal space-y-1 text-sm text-ink-muted">

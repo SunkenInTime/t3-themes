@@ -123,13 +123,16 @@ for (const definition of [...officialThemes, ...communityThemes]) {
     );
     const background = backgroundUrl(definition.id);
     if (background) {
-      // Decoded first, so the shot never catches the image half-loaded.
-      await page.evaluate(async (url) => {
+      // Decoded first, so the shot never catches the image half-loaded. One
+      // that won't decode shows nothing in T3Code either; check-css reports it,
+      // and it must not stop every other theme's shot from publishing.
+      const decoded = await page.evaluate(async (url) => {
         const image = new Image();
         image.src = url;
-        await image.decode();
+        return image.decode().then(() => true, () => false);
       }, background);
-      await page.addStyleTag({ content: demoBackgroundCss(definition.id, background) });
+      if (decoded) await page.addStyleTag({ content: demoBackgroundCss(definition.id, background) });
+      else console.warn(`⚠ ${background} did not decode; shooting ${definition.id} without it`);
     }
     // The demo opens on its showcase thread (scripts/demo/), so the shot
     // includes messages, a code block and the composer.

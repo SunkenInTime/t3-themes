@@ -77,9 +77,12 @@ export function themeBackgroundExtension(format: ImageFormat): ThemeBackgroundEx
   return EXTENSION_OF_FORMAT[format];
 }
 
+// Custom property names are case-sensitive; comments are not code.
+const READS_BACKGROUND = /var\(\s*--theme-background-image\s*[,)]/;
+
 /** Whether theme CSS ever reads the background variable; without that the image never shows. */
 export function themeCssUsesBackground(css: unknown): boolean {
-  return typeof css === "string" && css.includes(`var(${THEME_BACKGROUND_VARIABLE}`);
+  return typeof css === "string" && READS_BACKGROUND.test(css.replace(/\/\*[\s\S]*?\*\//g, ""));
 }
 
 const STYLE_ELEMENT_ID = "t3-themes-background";

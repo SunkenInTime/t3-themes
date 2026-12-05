@@ -126,13 +126,17 @@ which T3Code sets to the image:
 | Format | A real JPEG, PNG or WebP. CI reads the file's first bytes, so a PNG renamed to `.jpg` fails: give it the extension of what it is. |
 | Size | 16 MB or smaller (16,777,216 bytes). T3Code skips larger files. Aim for well under that; the gallery serves the file to every visitor. |
 | Count | One image per theme. |
+| Intact | `npm run check-css` decodes the image in Chromium; a damaged file fails. |
 | CSS | The theme's `css` must use `var(--theme-background-image)`, or the image never shows and CI rejects it. |
+| Colors | A theme with an image is installed as a file in T3Code's themes folder, which reads it more strictly than Import: top-level `canvas` and `accent`, if set, must be hex (`#1a1b26`), and every color value 64 characters or fewer. |
 
 Do not embed the image in `css` as a `data:` URL; it eats the 100,000
 character budget. The gallery's live preview and screenshots show the image
 the way T3Code does. On the theme's page, visitors download both files and
 save them in T3Code's themes folder (`~/.t3/userdata/themes/`), because
-importing JSON in T3Code's settings carries no image.
+importing JSON in T3Code's settings carries no image. On
+[t3themes.com/submit](https://t3themes.com/submit), attach the image after
+pasting the JSON; it walks you through uploading both files from your fork.
 
 A theme with an image is a two-file PR, so it does not merge automatically:
 a maintainer looks at the image first. Only the theme's author may add,

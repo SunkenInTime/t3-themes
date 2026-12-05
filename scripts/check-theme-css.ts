@@ -4,12 +4,16 @@
 // file, so a theme that trips the guard looks different in the app from what
 // was reviewed, or is trying to load something. validate-themes.ts has a text
 // check for early feedback, but CSS escapes such as `u\72l()` get past text
-// checks; this one sees what the browser parsed. Run with: npm run check-css
+// checks; this one sees what the browser parsed. It also decodes every theme
+// background image in the same browser, since validate-themes.ts reads only a
+// file's first bytes and a truncated image would show nothing in T3Code.
+// Run with: npm run check-css
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { chromium } from "playwright";
+import { isThemeBackgroundExtension } from "../src/lib/themeBackground";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const themesDir = path.join(root, "themes");
@@ -24,8 +28,12 @@ for (const fileName of (await readdir(themesDir)).filter((n) => n.endsWith(".jso
   }
 }
 
-if (themes.length === 0) {
-  console.log("✓ no theme CSS to check");
+const backgrounds = (await readdir(themesDir))
+  .filter((name) => isThemeBackgroundExtension(path.extname(name).slice(1)))
+  .sort();
+
+if (themes.length === 0 && backgrounds.length === 0) {
+  console.log("✓ no theme CSS or background images to check");
   process.exit(0);
 }
 
@@ -74,14 +82,46 @@ try {
       );
     }
   }
+  for (const fileName of backgrounds) {
+    const page = await browser.newPage();
+    // Served from a made-up origin, so no file or network access is needed.
+    const origin = "https://theme-background.invalid/";
+    const url = `${origin}${fileName}`;
+    await page.route("**/*", (route) => {
+      const requested = route.request().url();
+      if (requested === origin) return route.fulfill({ contentType: "text/html", body: "<!doctype html>" });
+      if (requested === url) {
+        return route.fulfill({ path: path.join(themesDir, fileName), contentType: "application/octet-stream" });
+      }
+      return route.abort();
+    });
+    await page.goto(origin);
+    const failure: string | null = await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      try {
+        await image.decode();
+        return image.naturalWidth > 0 ? null : "decoded to an empty image";
+      } catch {
+        return "could not be decoded";
+      }
+    }, url);
+    await page.close();
+    if (failure) {
+      errors.push(`themes/${fileName}: ${failure} by Chromium; the file may be cut off or damaged. Export it again.`);
+    }
+  }
 } finally {
   await browser.close();
 }
 
 if (errors.length > 0) {
-  console.error(`✗ ${errors.length} theme(s) with CSS that T3Code would change:\n`);
+  console.error(`✗ ${errors.length} theme(s) with CSS that T3Code would change or images it can't show:\n`);
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
 
-console.log(`✓ CSS in ${themes.length} theme(s) passes T3Code's guard unchanged`);
+console.log(
+  `✓ CSS in ${themes.length} theme(s) passes T3Code's guard unchanged` +
+    (backgrounds.length > 0 ? `; ${backgrounds.length} background image(s) decode` : ""),
+);
