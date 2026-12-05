@@ -10,7 +10,7 @@
 # fixtures test fails, then check the preview in a browser.
 set -euo pipefail
 
-T3CODE_REF="${T3CODE_REF:-26b63a44f9ea44297af45174dea0b133ad6730b2}"
+T3CODE_REF="${T3CODE_REF:-8c8a8fc65dee79fea62afe6ce8ffa110d7e8fe38}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
