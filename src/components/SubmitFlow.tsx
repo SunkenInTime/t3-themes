@@ -543,8 +543,8 @@ function BackgroundSubmission({
         <span className="text-ink">Compare &amp; pull request</span> button instead.
       </p>
       <p className="mt-3 max-w-xl text-sm text-ink-muted">
-        CI re-checks everything. A maintainer looks at themes with images before merging; once
-        merged, your theme is photographed in the real app and deployed automatically.
+        CI re-checks everything; once merged, your theme is photographed in the real app and
+        deployed automatically.
       </p>
     </>
   );

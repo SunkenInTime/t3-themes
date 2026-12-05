@@ -1,10 +1,13 @@
 // Auto-merges theme PRs that need no human judgment: exactly one
-// themes/*.json file, every check green (validate = T3Code's own parser,
-// ownership = author enforcement), a small content screen on the metadata,
-// and a short grace period. Themes with CSS merge too: the validate check
-// runs their CSS through T3Code's guard, and the content screen reads the
-// CSS text. Add the `hold` label to keep a PR open for
-// manual review. Runs from .github/workflows/auto-merge-themes.yml.
+// themes/*.json file, optionally with its background image
+// (themes/<id>.{webp,png,jpg,jpeg}, checked by validate), every check green
+// (validate = T3Code's own parser, ownership = author enforcement), a small
+// content screen on the metadata, and a short grace period. Themes with CSS
+// merge too: the validate check runs their CSS through T3Code's guard, and
+// the content screen reads the CSS text. No check can see what a background
+// image shows; the maintainers chose (2026-12-05) to merge those without
+// review anyway. Add the `hold` label to keep a PR open for manual review.
+// Runs from .github/workflows/auto-merge-themes.yml.
 import { execFileSync } from "node:child_process";
 
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8" });
@@ -12,6 +15,19 @@ const GRACE_MINUTES = 10;
 // Minimal slur/abuse screen for the human-visible fields; extend as needed.
 const DENY =
   /\b(nigg|fagg?ot|kike|chink|wetback|beaner|tranny|retard(?:ed)?|rape|hitler|nazi)\w*\b/i;
+
+/**
+ * The theme file a PR may auto-merge for: one themes/<id>.json alone, or with
+ * that same theme's background image. Null for anything else.
+ */
+function themeFileOf(paths) {
+  const themes = paths.filter((p) => /^themes\/[a-z0-9-]+\.json$/.test(p));
+  if (themes.length !== 1) return null;
+  const id = themes[0].slice("themes/".length, -".json".length);
+  const image = new RegExp(`^themes/${id}\\.(?:webp|png|jpg|jpeg)$`);
+  const others = paths.filter((p) => p !== themes[0]);
+  return others.length === 0 || (others.length === 1 && image.test(others[0])) ? themes[0] : null;
+}
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -54,7 +70,8 @@ async function mergeEligible(numbers) {
     if (pr.isDraft) { skip("draft"); continue; }
     if (pr.labels.some((label) => label.name === "hold")) { skip("hold label"); continue; }
     const paths = pr.files.map((file) => file.path);
-    if (paths.length !== 1 || !/^themes\/[a-z0-9-]+\.json$/.test(paths[0])) {
+    const themePath = themeFileOf(paths);
+    if (!themePath) {
       skip(`not a single theme file (${paths.join(", ") || "no files"})`); continue;
     }
     if (Date.now() - Date.parse(pr.createdAt) < GRACE_MINUTES * 60_000) {
@@ -79,7 +96,7 @@ async function mergeEligible(numbers) {
     let theme;
     try {
       const raw = gh(
-        "api", `repos/${process.env.GITHUB_REPOSITORY}/contents/${paths[0]}?ref=${pr.headRefOid}`,
+        "api", `repos/${process.env.GITHUB_REPOSITORY}/contents/${themePath}?ref=${pr.headRefOid}`,
         "--jq", ".content",
       );
       theme = JSON.parse(Buffer.from(raw, "base64").toString("utf8"));
@@ -105,7 +122,7 @@ async function mergeEligible(numbers) {
     try {
       // Merge only the commit screened above; GitHub refuses if the head moved.
       gh("pr", "merge", String(number), "--squash", "--match-head-commit", pr.headRefOid);
-      console.log(`#${number}: merged (${paths[0]} by @${pr.author.login})`);
+      console.log(`#${number}: merged (${paths.join(", ")} by @${pr.author.login})`);
       merged += 1;
     } catch (error) {
       console.log(`#${number}: merge failed — ${error.message}`);
