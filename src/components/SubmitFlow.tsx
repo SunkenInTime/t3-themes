@@ -12,6 +12,7 @@ import {
 import LivePreview from "./LivePreview";
 import {
   IMAGE_SIGNATURE_BYTES,
+  installedThemeProblem,
   sniffImageFormat,
   themeBackgroundExtension,
   themeBackgroundProblem,
@@ -26,6 +27,7 @@ const BACKGROUND_CSS_EXAMPLE =
 
 type Background =
   | { stage: "none" }
+  | { stage: "checking" }
   | { stage: "invalid"; error: string }
   | { stage: "valid"; file: File; format: ImageFormat; url: string };
 
@@ -93,6 +95,8 @@ export default function SubmitFlow({
   const attachBackground = async (file: File | undefined) => {
     if (!file) return;
     const pick = ++latestPick.current;
+    // Nothing goes out, and no older image is offered, until this one is checked.
+    setBackground({ stage: "checking" });
     const settle = (next: Background) => {
       if (pick === latestPick.current) setBackground(next);
       else if (next.stage === "valid") URL.revokeObjectURL(next.url);
@@ -168,10 +172,19 @@ export default function SubmitFlow({
     draft.stage === "valid" &&
     background.stage === "valid" &&
     !themeCssUsesBackground(draft.definition.css);
+  // With an image the theme installs as a file, which T3Code reads more strictly.
+  const installProblem =
+    draft.stage === "valid" && background.stage === "valid"
+      ? installedThemeProblem(draft.id, draft.raw, new TextEncoder().encode(source).length)
+      : null;
 
   const submission = useMemo(() => {
     // A failed attachment must be fixed or removed, not silently left out of the PR.
-    const backgroundBlocks = background.stage === "invalid" || backgroundUnused;
+    const backgroundBlocks =
+      background.stage === "invalid" ||
+      background.stage === "checking" ||
+      backgroundUnused ||
+      installProblem !== null;
     if (draft.stage !== "valid" || !authorValid || !descriptionValid || backgroundBlocks) {
       return null;
     }
@@ -194,7 +207,16 @@ export default function SubmitFlow({
     };
     const json = `${JSON.stringify(ordered, null, 2)}\n`;
     return { json, ...themeSubmissionLink(draft.fileName, json) };
-  }, [draft, author, description, authorValid, descriptionValid, background.stage, backgroundUnused]);
+  }, [
+    draft,
+    author,
+    description,
+    authorValid,
+    descriptionValid,
+    background.stage,
+    backgroundUnused,
+    installProblem,
+  ]);
 
   const readFile = (file: File | undefined) => {
     if (!file) return;
@@ -286,7 +308,11 @@ export default function SubmitFlow({
               {background.stage !== "none" && (
                 <button
                   type="button"
-                  onClick={() => setBackground({ stage: "none" })}
+                  onClick={() => {
+                  // A pick still being checked must not come back after this.
+                  latestPick.current += 1;
+                  setBackground({ stage: "none" });
+                }}
                   className="text-sm text-ink-muted underline transition-colors hover:text-ink"
                 >
                   Remove
@@ -311,7 +337,14 @@ export default function SubmitFlow({
                   </p>
                 </div>
               )}
-              {backgroundUnused && (
+              {background.stage === "checking" && <p className="text-ink-muted">Checking the image…</p>}
+              {installProblem && (
+                <p className="mt-2 text-ink">
+                  ✗ With an image, the theme is installed as a file in T3Code's themes folder,
+                  which reads it more strictly than Import: {installProblem}.
+                </p>
+              )}
+                            {backgroundUnused && (
                 <p className="mt-2 text-ink">
                   ✗ Your theme's CSS never uses the image, so T3Code wouldn't show it. Add a
                   rule to the theme's <span className="font-mono text-xs">css</span> such as{" "}

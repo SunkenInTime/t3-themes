@@ -3,6 +3,9 @@
 // The theme's CSS shows it with `var(--theme-background-image)`. Shared by
 // validation (Node) and the submit page (browser), so it touches no Node APIs.
 
+import { THEME_CSS_MAX_LENGTH } from "../vendor/t3code/shims/contracts";
+import { UNPUBLISHABLE_THEME_IDS } from "../vendor/t3code/shared/themePalettes";
+
 /** T3Code's lookup order: when several exist, the first extension wins. */
 export const THEME_BACKGROUND_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;
 export type ThemeBackgroundExtension = (typeof THEME_BACKGROUND_EXTENSIONS)[number];
@@ -86,6 +89,54 @@ const COMMENTS_AND_STRINGS = /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])
 /** Whether theme CSS ever reads the background variable; without that the image never shows. */
 export function themeCssUsesBackground(css: unknown): boolean {
   return typeof css === "string" && READS_BACKGROUND.test(css.replace(COMMENTS_AND_STRINGS, " "));
+}
+
+// Upstream's MAX_THEME_FILE_BYTES: the server skips larger theme files unread.
+const MAX_PUBLISHED_THEME_BYTES = 6 * THEME_CSS_MAX_LENGTH + 16 * 1024;
+const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+const PUBLISHED_ROLE = /^[a-zA-Z][a-zA-Z0-9]{0,63}$/;
+
+function colorProblem(record: Record<string, unknown>): string | null {
+  for (const seed of ["canvas", "accent"]) {
+    if (record[seed] !== undefined && !(typeof record[seed] === "string" && HEX_COLOR.test(record[seed]))) {
+      return `"${seed}" must be a hex color like #1a1b26`;
+    }
+  }
+  const colorSets: Array<[string, unknown]> = [["colors", record.colors]];
+  if (record.variants && typeof record.variants === "object") {
+    for (const [mode, colors] of Object.entries(record.variants)) colorSets.push([`variants.${mode}`, colors]);
+  }
+  for (const [where, colors] of colorSets) {
+    if (colors === undefined) continue;
+    if (!colors || typeof colors !== "object") return `"${where}" must be an object`;
+    for (const [role, value] of Object.entries(colors)) {
+      if (!PUBLISHED_ROLE.test(role)) return `"${where}.${role}" is not a valid color role name`;
+      // The server trims before it measures.
+      if (typeof value !== "string" || value.trim().length === 0 || value.trim().length > 64) {
+        return `"${where}.${role}" must be a color of 64 characters or fewer`;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * A theme with a background image is installed as a file in T3Code's themes
+ * folder, where the server reads it more strictly than the importer
+ * (`readPublishedThemes` and EnvironmentThemeFile upstream). Returns why the
+ * server would skip `themes/<id>.json` of `bytes` bytes, or null. Shared by CI
+ * and /submit so they agree.
+ */
+export function installedThemeProblem(
+  id: string,
+  record: Record<string, unknown>,
+  bytes: number,
+): string | null {
+  if (UNPUBLISHABLE_THEME_IDS.has(id)) return `the id "${id}" is reserved for a built-in theme`;
+  if (bytes > MAX_PUBLISHED_THEME_BYTES) {
+    return `the file is ${bytes} bytes; T3Code skips theme files over ${MAX_PUBLISHED_THEME_BYTES}`;
+  }
+  return colorProblem(record);
 }
 
 const STYLE_ELEMENT_ID = "t3-themes-background";

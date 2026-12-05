@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   IMAGE_SIGNATURE_BYTES,
+  installedThemeProblem,
   THEME_BACKGROUND_EXTENSIONS,
   isThemeBackgroundExtension,
   themeBackgroundProblem,
@@ -16,7 +17,6 @@ import {
 } from "../src/lib/themeBackground";
 import { themeSubmissionLink } from "../src/lib/themeSubmission";
 import { THEME_CSS_MAX_LENGTH } from "../src/vendor/t3code/shims/contracts";
-import { UNPUBLISHABLE_THEME_IDS } from "../src/vendor/t3code/shared/themePalettes";
 import { themeCssLoadsRemoteFiles } from "../src/vendor/t3code/shared/themeCss";
 import {
   parseThemeFile,
@@ -101,45 +101,14 @@ function validateBackgroundRules(): void {
   assert.equal(themeCssUsesBackground("a { background: myvar(--theme-background-image) }"), false);
   assert.equal(themeCssUsesBackground("a { background: va/**/r(--theme-background-image) }"), false);
   assert.equal(themeCssUsesBackground('a::after { content: "var(--theme-background-image)" }'), false);
-  assert.equal(publishedThemeProblem({ colors: { accent: "#fff" } }), null);
-  assert.match(publishedThemeProblem({ canvas: "oklch(0.2 0 0)", colors: {} }) ?? "", /"canvas"/);
-  assert.match(publishedThemeProblem({ colors: { accent: `color(srgb ${"0.1234 ".repeat(9)})` } }) ?? "", /64/);
-  assert.equal(publishedThemeProblem({ colors: { accent: `${" ".repeat(65)}#abc` } }), null);
-}
-
-// Upstream's MAX_THEME_FILE_BYTES: the server skips larger theme files unread.
-const MAX_PUBLISHED_THEME_BYTES = 6 * THEME_CSS_MAX_LENGTH + 16 * 1024;
-const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
-const PUBLISHED_ROLE = /^[a-zA-Z][a-zA-Z0-9]{0,63}$/;
-
-/**
- * A theme with a background image is installed as a file in T3Code's themes
- * folder, where the server reads it with a stricter schema than the importer
- * (EnvironmentThemeFile in upstream packages/contracts/src/server.ts). Returns
- * why the server would skip it, or null.
- */
-function publishedThemeProblem(record: Record<string, unknown>): string | null {
-  for (const seed of ["canvas", "accent"]) {
-    if (record[seed] !== undefined && !(typeof record[seed] === "string" && HEX_COLOR.test(record[seed]))) {
-      return `"${seed}" must be a hex color like #1a1b26`;
-    }
-  }
-  const colorSets: Array<[string, unknown]> = [["colors", record.colors]];
-  if (record.variants && typeof record.variants === "object") {
-    for (const [mode, colors] of Object.entries(record.variants)) colorSets.push([`variants.${mode}`, colors]);
-  }
-  for (const [where, colors] of colorSets) {
-    if (colors === undefined) continue;
-    if (!colors || typeof colors !== "object") return `"${where}" must be an object`;
-    for (const [role, value] of Object.entries(colors)) {
-      if (!PUBLISHED_ROLE.test(role)) return `"${where}.${role}" is not a valid color role name`;
-      // The server trims before it measures.
-      if (typeof value !== "string" || value.trim().length === 0 || value.trim().length > 64) {
-        return `"${where}.${role}" must be a color of 64 characters or fewer`;
-      }
-    }
-  }
-  return null;
+  const installed = (record: Record<string, unknown>, id = "nightfall", bytes = 1024) =>
+    installedThemeProblem(id, record, bytes);
+  assert.equal(installed({ colors: { accent: "#fff" } }), null);
+  assert.match(installed({ canvas: "oklch(0.2 0 0)", colors: {} }) ?? "", /"canvas"/);
+  assert.match(installed({ colors: { accent: `color(srgb ${"0.1234 ".repeat(9)})` } }) ?? "", /64/);
+  assert.equal(installed({ colors: { accent: `${" ".repeat(65)}#abc` } }), null);
+  assert.match(installed({ colors: {} }, "t3-code") ?? "", /reserved/);
+  assert.match(installed({ colors: {} }, "nightfall", 700_000) ?? "", /bytes/);
 }
 
 const allEntries = (await readdir(themesDir)).sort();
@@ -256,14 +225,8 @@ for (const fileName of allEntries) {
     );
   }
   const record = themeRecords.get(id);
-  const themeBytes = record ? (await stat(path.join(themesDir, `${id}.json`))).size : 0;
   const unpublishable =
-    record &&
-    (UNPUBLISHABLE_THEME_IDS.has(id)
-      ? `the id "${id}" is reserved for a built-in theme`
-      : themeBytes > MAX_PUBLISHED_THEME_BYTES
-        ? `the file is ${themeBytes} bytes; T3Code skips theme files over ${MAX_PUBLISHED_THEME_BYTES}`
-        : publishedThemeProblem(record));
+    record && installedThemeProblem(id, record, (await stat(path.join(themesDir, `${id}.json`))).size);
   if (unpublishable) {
     errors.push(
       `themes/${id}.json: with a background image, the theme is installed as a file in T3Code's themes folder, ` +
