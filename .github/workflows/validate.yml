@@ -17,11 +17,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # The checkout is GitHub's merge of the PR into today's main, but the
+      # event's base.sha can be an older main. Diffing from that would count
+      # every theme merged since as "added" by this PR, so diff from the merge
+      # commit's own first parent: the main it was actually built on.
       - name: Themes may only be changed by their author
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: node scripts/check-theme-ownership.mjs
+        run: BASE_SHA="$(git rev-parse HEAD^1)" node scripts/check-theme-ownership.mjs
 
   validate:
     runs-on: ubuntu-latest
