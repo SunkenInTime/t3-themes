@@ -112,6 +112,7 @@ export default function SubmitFlow({
       colors: raw.colors,
       ...(raw.variants ? { variants: raw.variants } : {}),
       ...(draft.definition.css ? { css: draft.definition.css } : {}),
+      ...(draft.definition.syntax ? { syntax: draft.definition.syntax } : {}),
     };
     const json = `${JSON.stringify(ordered, null, 2)}\n`;
     return { json, ...themeSubmissionLink(draft.fileName, json) };
