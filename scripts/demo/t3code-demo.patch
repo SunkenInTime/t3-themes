@@ -1,6 +1,6 @@
 diff --git a/apps/web/demo.html b/apps/web/demo.html
 new file mode 100644
-index 0000000000..db0beae7ed
+index 0000000000000000000000000000000000000000..db0beae7edc67a47cfaef27ea089acae81f29ed0
 --- /dev/null
 +++ b/apps/web/demo.html
 @@ -0,0 +1,45 @@
@@ -50,7 +50,7 @@ index 0000000000..db0beae7ed
 +  </body>
 +</html>
 diff --git a/apps/web/package.json b/apps/web/package.json
-index fd3aca76ad..ccc14a92d3 100644
+index 591988f593d3406cf603df0d000809a2179b61ea..cd32af9df87f6a839b6a217ac0de8bad5cc558e0 100644
 --- a/apps/web/package.json
 +++ b/apps/web/package.json
 @@ -11,7 +11,8 @@
@@ -64,7 +64,7 @@ index fd3aca76ad..ccc14a92d3 100644
    "dependencies": {
      "@base-ui/react": "^1.9.0",
 diff --git a/apps/web/src/appInit.tsx b/apps/web/src/appInit.tsx
-index faa71137db..f5c7b45558 100644
+index 4f638948216a9b365035a700540aea0c452524cb..4dd0912116c9e6673066ea543782da9c822c0e7b 100644
 --- a/apps/web/src/appInit.tsx
 +++ b/apps/web/src/appInit.tsx
 @@ -5,7 +5,11 @@ import {
@@ -78,9 +78,9 @@ index faa71137db..f5c7b45558 100644
 +  type RouterHistory,
 +} from "@tanstack/react-router";
  import * as Schema from "effect/Schema";
+ import { onCurrentMessagesChange } from "gt-react";
  
- import { applyAppearanceContrast } from "./appearanceContrast";
-@@ -245,12 +249,14 @@ function startThreadOverlayRetention(router: AppRouter): void {
+@@ -261,12 +265,14 @@ function startThreadOverlayRetention(router: AppRouter): void {
   * Starts every app-lifetime service once, before the first render, and returns the router.
   * They run for the life of the page, so their disposers are dropped here.
   */
@@ -99,7 +99,7 @@ index faa71137db..f5c7b45558 100644
      syncDocumentElectronPlatformClasses(navigator.platform);
 diff --git a/apps/web/src/demo/fixtures.test.ts b/apps/web/src/demo/fixtures.test.ts
 new file mode 100644
-index 0000000000..1d9a77afb4
+index 0000000000000000000000000000000000000000..1d9a77afb48cea1047de39ab378924d376fe6c76
 --- /dev/null
 +++ b/apps/web/src/demo/fixtures.test.ts
 @@ -0,0 +1,13 @@
@@ -118,7 +118,7 @@ index 0000000000..1d9a77afb4
 +});
 diff --git a/apps/web/src/demo/fixtures.ts b/apps/web/src/demo/fixtures.ts
 new file mode 100644
-index 0000000000..39ffe7822d
+index 0000000000000000000000000000000000000000..39ffe7822d82c763064ef590870662bb284c5984
 --- /dev/null
 +++ b/apps/web/src/demo/fixtures.ts
 @@ -0,0 +1,356 @@
@@ -480,7 +480,7 @@ index 0000000000..39ffe7822d
 +}
 diff --git a/apps/web/src/demo/main.tsx b/apps/web/src/demo/main.tsx
 new file mode 100644
-index 0000000000..4159909c5a
+index 0000000000000000000000000000000000000000..4159909c5a8c7367c44efc4c281bf68f3959cd2e
 --- /dev/null
 +++ b/apps/web/src/demo/main.tsx
 @@ -0,0 +1,96 @@
@@ -582,7 +582,7 @@ index 0000000000..4159909c5a
 +void renderDemo();
 diff --git a/apps/web/src/demo/server.ts b/apps/web/src/demo/server.ts
 new file mode 100644
-index 0000000000..43a047beed
+index 0000000000000000000000000000000000000000..43a047beedb2b6de2af624f55f94baff14a6f3c9
 --- /dev/null
 +++ b/apps/web/src/demo/server.ts
 @@ -0,0 +1,374 @@
@@ -962,7 +962,7 @@ index 0000000000..43a047beed
 +}
 diff --git a/apps/web/vite.demo.config.ts b/apps/web/vite.demo.config.ts
 new file mode 100644
-index 0000000000..87d365cd2e
+index 0000000000000000000000000000000000000000..87d365cd2eee752674dff622c67c5c0d253fb697
 --- /dev/null
 +++ b/apps/web/vite.demo.config.ts
 @@ -0,0 +1,43 @@
