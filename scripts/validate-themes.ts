@@ -46,7 +46,9 @@ function validateColorParserCompatibility(): void {
   for (const css of [42, "x".repeat(THEME_CSS_MAX_LENGTH + 1)]) {
     assert.throws(
       () => parseThemeFile({ ...JSON.parse(serializeThemeFile(theme)), css }),
-      /Theme CSS must be text/,
+      // The whole message, variable included: a gt-react that can't decode
+      // upstream's msg`` templates still matches /Theme CSS must be text/.
+      { message: `Theme CSS must be text of ${THEME_CSS_MAX_LENGTH} characters or fewer.` },
     );
   }
   assert.match(theme.colors.border, /^oklch\(/);
@@ -62,7 +64,7 @@ function validateColorParserCompatibility(): void {
         appearance: "light",
         colors: { accent: "var(--accent)" },
       }),
-    /literal CSS color/,
+    { message: 'The color for "accent" must be a literal CSS color such as oklch(0.62 0.2 280).' },
   );
 }
 

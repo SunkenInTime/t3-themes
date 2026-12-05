@@ -7,4 +7,4 @@ import { mFallback, type M } from "gt-react";
 export type MessageResolver = M;
 
 /** Resolves a `msg()` message to its English text. */
-export const m = mFallback as M;
+export const m: M = mFallback;
