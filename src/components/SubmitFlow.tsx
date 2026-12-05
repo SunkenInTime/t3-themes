@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { THEME_PREVIEW_ROLES } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { ThemeWireframe } from "../vendor/t3code/components/settings/ThemeWireframe";
 import {
@@ -88,16 +88,36 @@ export default function SubmitFlow({
     return () => URL.revokeObjectURL(background.url);
   }, [background]);
 
+  // Only the latest pick may land; an older, slower read must not overwrite it.
+  const latestPick = useRef(0);
   const attachBackground = async (file: File | undefined) => {
     if (!file) return;
+    const pick = ++latestPick.current;
+    const settle = (next: Background) => {
+      if (pick === latestPick.current) setBackground(next);
+      else if (next.stage === "valid") URL.revokeObjectURL(next.url);
+    };
     const head = new Uint8Array(await file.slice(0, IMAGE_SIGNATURE_BYTES).arrayBuffer());
     const problem = themeBackgroundProblem(null, head, file.size);
     const format = sniffImageFormat(head);
     if (problem || !format) {
-      setBackground({ stage: "invalid", error: `${file.name} ${problem}` });
+      settle({ stage: "invalid", error: `${file.name} ${problem}` });
       return;
     }
-    setBackground({ stage: "valid", file, format, url: URL.createObjectURL(file) });
+    // CI decodes the image too; a damaged file would show nothing in T3Code.
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    const decoded = await image.decode().then(() => image.naturalWidth > 0, () => false);
+    if (!decoded) {
+      URL.revokeObjectURL(url);
+      settle({
+        stage: "invalid",
+        error: `${file.name} could not be read as an image; it may be cut off or damaged. Export it again.`,
+      });
+      return;
+    }
+    settle({ stage: "valid", file, format, url });
   };
 
   const draft: Draft = useMemo(() => {
@@ -283,7 +303,10 @@ export default function SubmitFlow({
                     className="h-12 w-20 rounded-md border border-border/60 object-cover"
                   />
                   <p className="text-ink-muted">
-                    ✓ {(background.file.size / (1024 * 1024)).toFixed(1)} MB — it will live at{" "}
+                    ✓{" "}
+                    {background.file.size < 1024 * 1024
+                      ? `${Math.ceil(background.file.size / 1024)} KB`
+                      : `${(background.file.size / (1024 * 1024)).toFixed(1)} MB`} — it will live at{" "}
                     <span className="font-mono text-xs">themes/{backgroundFileName}</span>
                   </p>
                 </div>
@@ -470,17 +493,22 @@ function BackgroundSubmission({
         <li>
           Drop both files onto{" "}
           {link(`https://github.com/${author ?? ""}/t3-themes/upload/main/themes`, "your fork's upload page")}{" "}
-          for the <span className="font-mono text-xs">themes</span> folder and commit them.
+          for the <span className="font-mono text-xs">themes</span> folder and choose{" "}
+          <span className="text-ink">Commit directly to the main branch</span>.
         </li>
         <li>
           {link(`${GALLERY_REPO}/compare/main...${author ?? ""}:t3-themes:main`, "Open the pull request")}{" "}
-          from your fork. If you named your fork something other than t3-themes, use GitHub's{" "}
-          <span className="text-ink">Contribute → Open pull request</span> button on it instead.
+          from your fork.
         </li>
       </ol>
       {!author && (
         <p className="mt-3 text-sm text-ink-muted">Enter your GitHub username to continue.</p>
       )}
+      <p className="mt-3 max-w-xl text-sm text-ink-muted">
+        These links expect a fork named t3-themes with no other pull request open from its main
+        branch. Otherwise, upload to a new branch of your fork and use GitHub's{" "}
+        <span className="text-ink">Compare &amp; pull request</span> button instead.
+      </p>
       <p className="mt-3 max-w-xl text-sm text-ink-muted">
         CI re-checks everything. A maintainer looks at themes with images before merging; once
         merged, your theme is photographed in the real app and deployed automatically.

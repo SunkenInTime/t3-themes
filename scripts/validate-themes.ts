@@ -4,7 +4,7 @@
 // also ship one background image beside it (themes/<id>.jpg), checked here
 // against T3Code's rules: JPEG, PNG or WebP, contents matching the name, 16 MB.
 import assert from "node:assert/strict";
-import { lstat, open, readdir, readFile } from "node:fs/promises";
+import { lstat, open, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -16,6 +16,7 @@ import {
 } from "../src/lib/themeBackground";
 import { themeSubmissionLink } from "../src/lib/themeSubmission";
 import { THEME_CSS_MAX_LENGTH } from "../src/vendor/t3code/shims/contracts";
+import { UNPUBLISHABLE_THEME_IDS } from "../src/vendor/t3code/shared/themePalettes";
 import { themeCssLoadsRemoteFiles } from "../src/vendor/t3code/shared/themeCss";
 import {
   parseThemeFile,
@@ -96,11 +97,18 @@ function validateBackgroundRules(): void {
   assert.equal(themeCssUsesBackground("a { background: red }"), false);
   assert.equal(themeCssUsesBackground("/* var(--theme-background-image) */ a { color: red }"), false);
   assert.equal(themeCssUsesBackground("a { background: var(--theme-background-image-alt) }"), false);
+  assert.equal(themeCssUsesBackground("a { background: VAR(--theme-background-image) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: myvar(--theme-background-image) }"), false);
+  assert.equal(themeCssUsesBackground("a { background: va/**/r(--theme-background-image) }"), false);
+  assert.equal(themeCssUsesBackground('a::after { content: "var(--theme-background-image)" }'), false);
   assert.equal(publishedThemeProblem({ colors: { accent: "#fff" } }), null);
   assert.match(publishedThemeProblem({ canvas: "oklch(0.2 0 0)", colors: {} }) ?? "", /"canvas"/);
   assert.match(publishedThemeProblem({ colors: { accent: `color(srgb ${"0.1234 ".repeat(9)})` } }) ?? "", /64/);
+  assert.equal(publishedThemeProblem({ colors: { accent: `${" ".repeat(65)}#abc` } }), null);
 }
 
+// Upstream's MAX_THEME_FILE_BYTES: the server skips larger theme files unread.
+const MAX_PUBLISHED_THEME_BYTES = 6 * THEME_CSS_MAX_LENGTH + 16 * 1024;
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const PUBLISHED_ROLE = /^[a-zA-Z][a-zA-Z0-9]{0,63}$/;
 
@@ -125,7 +133,8 @@ function publishedThemeProblem(record: Record<string, unknown>): string | null {
     if (!colors || typeof colors !== "object") return `"${where}" must be an object`;
     for (const [role, value] of Object.entries(colors)) {
       if (!PUBLISHED_ROLE.test(role)) return `"${where}.${role}" is not a valid color role name`;
-      if (typeof value !== "string" || value.trim().length === 0 || value.length > 64) {
+      // The server trims before it measures.
+      if (typeof value !== "string" || value.trim().length === 0 || value.trim().length > 64) {
         return `"${where}.${role}" must be a color of 64 characters or fewer`;
       }
     }
@@ -247,7 +256,14 @@ for (const fileName of allEntries) {
     );
   }
   const record = themeRecords.get(id);
-  const unpublishable = record && publishedThemeProblem(record);
+  const themeBytes = record ? (await stat(path.join(themesDir, `${id}.json`))).size : 0;
+  const unpublishable =
+    record &&
+    (UNPUBLISHABLE_THEME_IDS.has(id)
+      ? `the id "${id}" is reserved for a built-in theme`
+      : themeBytes > MAX_PUBLISHED_THEME_BYTES
+        ? `the file is ${themeBytes} bytes; T3Code skips theme files over ${MAX_PUBLISHED_THEME_BYTES}`
+        : publishedThemeProblem(record));
   if (unpublishable) {
     errors.push(
       `themes/${id}.json: with a background image, the theme is installed as a file in T3Code's themes folder, ` +

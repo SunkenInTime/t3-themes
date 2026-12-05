@@ -77,12 +77,15 @@ export function themeBackgroundExtension(format: ImageFormat): ThemeBackgroundEx
   return EXTENSION_OF_FORMAT[format];
 }
 
-// Custom property names are case-sensitive; comments are not code.
-const READS_BACKGROUND = /var\(\s*--theme-background-image\s*[,)]/;
+// `var` is case-insensitive like any CSS function name; the custom property
+// name is not. Comments separate tokens and strings are not code, so both go
+// first. Catches honest mistakes, not deliberate tricks.
+const READS_BACKGROUND = /(?<![\w-])[vV][aA][rR]\(\s*--theme-background-image\s*[,)]/;
+const COMMENTS_AND_STRINGS = /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g;
 
 /** Whether theme CSS ever reads the background variable; without that the image never shows. */
 export function themeCssUsesBackground(css: unknown): boolean {
-  return typeof css === "string" && READS_BACKGROUND.test(css.replace(/\/\*[\s\S]*?\*\//g, ""));
+  return typeof css === "string" && READS_BACKGROUND.test(css.replace(COMMENTS_AND_STRINGS, " "));
 }
 
 const STYLE_ELEMENT_ID = "t3-themes-background";

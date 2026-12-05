@@ -172,6 +172,14 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
             copy in <span class="text-ink">Settings → Themes</span> first: T3Code prefers a saved
             copy over the file and shows the saved copy without the image.
           </p>
+          {
+            definition.syntax && (
+              <p class="mt-2 max-w-2xl text-sm text-ink-muted">
+                T3Code doesn't read syntax colors from theme files yet, so code installed this
+                way is highlighted with the default colors, not the ones in the preview.
+              </p>
+            )
+          }
         </>
       ) : (
         <ol class="list-inside list-decimal space-y-1 text-sm text-ink-muted">

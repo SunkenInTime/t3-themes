@@ -128,7 +128,7 @@ which T3Code sets to the image:
 | Count | One image per theme. |
 | Intact | `npm run check-css` decodes the image in Chromium; a damaged file fails. |
 | CSS | The theme's `css` must use `var(--theme-background-image)`, or the image never shows and CI rejects it. |
-| Colors | A theme with an image is installed as a file in T3Code's themes folder, which reads it more strictly than Import: top-level `canvas` and `accent`, if set, must be hex (`#1a1b26`), and every color value 64 characters or fewer. |
+| Colors | A theme with an image is installed as a file in T3Code's themes folder, which reads it more strictly than Import: top-level `canvas` and `accent`, if set, must be hex (`#1a1b26`), and every color value 64 characters or fewer. The id must not be `t3-code`. T3Code reads no `syntax` colors from theme files, so those are lost on that install path. |
 
 Do not embed the image in `css` as a `data:` URL; it eats the 100,000
 character budget. The gallery's live preview and screenshots show the image
