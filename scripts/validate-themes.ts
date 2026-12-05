@@ -1,10 +1,20 @@
 // Validates every file in themes/ with T3Code's own parser (vendored), plus
 // gallery-specific rules: id must match the filename, ids must be unique, and
-// the optional author/description metadata must be well-formed.
+// the optional author/description metadata must be well-formed. A theme may
+// also ship one background image beside it (themes/<id>.jpg), checked here
+// against T3Code's rules: JPEG, PNG or WebP, contents matching the name, 16 MB.
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { lstat, open, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  IMAGE_SIGNATURE_BYTES,
+  installedThemeProblem,
+  THEME_BACKGROUND_EXTENSIONS,
+  isThemeBackgroundExtension,
+  themeBackgroundProblem,
+  themeCssUsesBackground,
+} from "../src/lib/themeBackground";
 import { themeSubmissionLink } from "../src/lib/themeSubmission";
 import { THEME_CSS_MAX_LENGTH } from "../src/vendor/t3code/shims/contracts";
 import { themeCssLoadsRemoteFiles } from "../src/vendor/t3code/shared/themeCss";
@@ -46,7 +56,9 @@ function validateColorParserCompatibility(): void {
   for (const css of [42, "x".repeat(THEME_CSS_MAX_LENGTH + 1)]) {
     assert.throws(
       () => parseThemeFile({ ...JSON.parse(serializeThemeFile(theme)), css }),
-      /Theme CSS must be text/,
+      // The whole message, variable included: a gt-react that can't decode
+      // upstream's msg`` templates still matches /Theme CSS must be text/.
+      { message: `Theme CSS must be text of ${THEME_CSS_MAX_LENGTH} characters or fewer.` },
     );
   }
   assert.match(theme.colors.border, /^oklch\(/);
@@ -62,13 +74,49 @@ function validateColorParserCompatibility(): void {
         appearance: "light",
         colors: { accent: "var(--accent)" },
       }),
-    /literal CSS color/,
+    { message: 'The color for "accent" must be a literal CSS color such as oklch(0.62 0.2 280).' },
   );
 }
 
-const entries = (await readdir(themesDir)).filter((name) => name.endsWith(".json")).sort();
+function validateBackgroundRules(): void {
+  const bytes = (...values: number[]) => Uint8Array.from(values);
+  const jpeg = bytes(0xff, 0xd8, 0xff, 0xe0);
+  const png = bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a);
+  const webp = new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 ");
+  assert.equal(themeBackgroundProblem("jpg", jpeg, 1024), null);
+  assert.equal(themeBackgroundProblem("jpeg", jpeg, 1024), null);
+  assert.equal(themeBackgroundProblem("png", png, 1024), null);
+  assert.equal(themeBackgroundProblem("webp", webp, 1024), null);
+  assert.match(themeBackgroundProblem("gif", new TextEncoder().encode("GIF89a"), 10) ?? "", /not \.gif/);
+  assert.match(themeBackgroundProblem("jpg", png, 1024) ?? "", /PNG image named \.jpg/);
+  assert.match(themeBackgroundProblem("png", bytes(1, 2, 3, 4), 1024) ?? "", /not a real PNG/);
+  assert.match(themeBackgroundProblem("webp", webp, 16 * 1024 * 1024 + 1) ?? "", /16 MB or smaller/);
+  assert.equal(themeCssUsesBackground("a { background: var(--theme-background-image) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: var( --theme-background-image ) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: var(--theme-background-image, red) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: red }"), false);
+  assert.equal(themeCssUsesBackground("/* var(--theme-background-image) */ a { color: red }"), false);
+  assert.equal(themeCssUsesBackground("a { background: var(--theme-background-image-alt) }"), false);
+  assert.equal(themeCssUsesBackground("a { background: VAR(--theme-background-image) }"), true);
+  assert.equal(themeCssUsesBackground("a { background: myvar(--theme-background-image) }"), false);
+  assert.equal(themeCssUsesBackground("a { background: va/**/r(--theme-background-image) }"), false);
+  assert.equal(themeCssUsesBackground('a::after { content: "var(--theme-background-image)" }'), false);
+  const installed = (record: Record<string, unknown>, id = "nightfall", bytes = 1024) =>
+    installedThemeProblem(id, record, bytes);
+  assert.equal(installed({ colors: { accent: "#fff" } }), null);
+  assert.match(installed({ canvas: "oklch(0.2 0 0)", colors: {} }) ?? "", /"canvas"/);
+  assert.match(installed({ colors: { accent: `color(srgb ${"0.1234 ".repeat(9)})` } }) ?? "", /64/);
+  assert.equal(installed({ colors: { accent: `${" ".repeat(65)}#abc` } }), null);
+  assert.match(installed({ colors: {} }, "t3-code") ?? "", /reserved/);
+  assert.match(installed({ colors: {} }, "nightfall", 700_000) ?? "", /bytes/);
+}
+
+const allEntries = (await readdir(themesDir)).sort();
+const entries = allEntries.filter((name) => name.endsWith(".json"));
 const errors: string[] = [];
 const seenIds = new Set<string>();
+const cssUsesBackground = new Map<string, boolean>();
+const themeRecords = new Map<string, Record<string, unknown>>();
 
 const smallSubmission = themeSubmissionLink("themes/small.json", '{"name":"Small"}');
 assert.equal(new URL(smallSubmission.url).searchParams.get("value"), '{"name":"Small"}');
@@ -83,6 +131,11 @@ try {
 } catch (cause) {
   errors.push(`T3Code color parser compatibility check failed: ${(cause as Error).message}`);
 }
+try {
+  validateBackgroundRules();
+} catch (cause) {
+  errors.push(`Background image rule check failed: ${(cause as Error).message}`);
+}
 
 for (const fileName of entries) {
   const label = `themes/${fileName}`;
@@ -93,6 +146,10 @@ for (const fileName of entries) {
     errors.push(`${label}: not valid JSON (${(cause as Error).message})`);
     continue;
   }
+  cssUsesBackground.set(
+    fileName.slice(0, -".json".length),
+    themeCssUsesBackground((data as Record<string, unknown> | null)?.css),
+  );
 
   let themeId: string;
   try {
@@ -111,6 +168,7 @@ for (const fileName of entries) {
   seenIds.add(themeId);
 
   const record = data as Record<string, unknown>;
+  themeRecords.set(fileName.slice(0, -".json".length), record);
   if (typeof record.css === "string" && themeCssLoadsRemoteFiles(record.css)) {
     errors.push(`${label}: CSS must not load external files; embed images with data: URLs`);
   }
@@ -126,10 +184,76 @@ for (const fileName of entries) {
   }
 }
 
+// Everything else in themes/ must be one theme's background image.
+const backgroundsById = new Map<string, string[]>();
+for (const fileName of allEntries) {
+  if (fileName.endsWith(".json")) continue;
+  const label = `themes/${fileName}`;
+  const dot = fileName.lastIndexOf(".");
+  const id = dot > 0 ? fileName.slice(0, dot) : fileName;
+  const extension = dot > 0 ? fileName.slice(dot + 1) : "";
+  if (!isThemeBackgroundExtension(extension)) {
+    errors.push(
+      `${label}: themes/ holds only theme files (<id>.json) and background images (<id>.jpg, .jpeg, .png or .webp)` +
+        (/^(jpe?g|png|webp)$/i.test(extension) ? `; rename it to end in .${extension.toLowerCase()}` : ""),
+    );
+    continue;
+  }
+  const filePath = path.join(themesDir, fileName);
+  // lstat, as T3Code does: it skips symbolic links, so they must not pass here.
+  const info = await lstat(filePath);
+  if (!info.isFile()) {
+    errors.push(`${label}: must be an image file, not a symbolic link or folder`);
+    continue;
+  }
+  const size = info.size;
+  const handle = await open(filePath, "r");
+  const head = new Uint8Array(IMAGE_SIGNATURE_BYTES);
+  try {
+    await handle.read(head, 0, IMAGE_SIGNATURE_BYTES, 0);
+  } finally {
+    await handle.close();
+  }
+  const problem = themeBackgroundProblem(extension, head, size);
+  if (problem) errors.push(`${label}: ${problem}`);
+  if (!cssUsesBackground.has(id)) {
+    errors.push(`${label}: background images go beside their theme; there is no themes/${id}.json`);
+  } else if (!cssUsesBackground.get(id)) {
+    errors.push(
+      `${label}: the theme's "css" never uses var(--theme-background-image), so T3Code would never show this image. ` +
+        `For example: [data-workspace-area="conversation"] { background: var(--theme-background-image) center / cover no-repeat; }`,
+    );
+  }
+  const record = themeRecords.get(id);
+  const unpublishable =
+    record && installedThemeProblem(id, record, (await stat(path.join(themesDir, `${id}.json`))).size);
+  if (unpublishable) {
+    errors.push(
+      `themes/${id}.json: with a background image, the theme is installed as a file in T3Code's themes folder, ` +
+        `which reads it more strictly than Import: ${unpublishable}`,
+    );
+  }
+  backgroundsById.set(id, [...(backgroundsById.get(id) ?? []), fileName]);
+}
+for (const [id, files] of backgroundsById) {
+  if (files.length > 1) {
+    const used = THEME_BACKGROUND_EXTENSIONS.map((extension) => `${id}.${extension}`).find((name) =>
+      files.includes(name),
+    );
+    errors.push(
+      `themes/${id}: a theme has one background image, found ${files.join(", ")}. T3Code would only use ${used}; delete the others.`,
+    );
+  }
+}
+
 if (errors.length > 0) {
   console.error(`✗ ${errors.length} problem(s) found:\n`);
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
 
-console.log(`✓ ${entries.length} theme file(s) valid`);
+const backgroundCount = backgroundsById.size;
+console.log(
+  `✓ ${entries.length} theme file(s) valid` +
+    (backgroundCount > 0 ? `, ${backgroundCount} with a background image` : ""),
+);

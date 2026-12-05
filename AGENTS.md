@@ -10,11 +10,15 @@ backs the (anonymous) like buttons.
 [`docs/contributing-a-theme.md`](docs/contributing-a-theme.md) and follow it
 exactly.** Short version: one new file `themes/<id>.json` in T3Code's
 ThemeFile v1 format plus `author`/`description` fields, filename matching the
-`id`, then `npm run validate` must pass. Touch nothing else in that PR.
+`id`, then `npm run validate` must pass. A theme may also ship one background
+image beside it (`themes/<id>.jpg`, `.jpeg`, `.png` or `.webp`); see the doc. Touch
+nothing else in that PR.
 
 ## Repo map
 
-- `themes/` — theme JSON files (the content of the gallery)
+- `themes/` — theme JSON files (the content of the gallery), plus optional
+  background images beside them (`<id>.jpg`/`.png`/`.webp`; rules in
+  `src/lib/themeBackground.ts`)
 - `src/vendor/t3code/` — files vendored verbatim from the t3code repo, synced
   daily by `.github/workflows/sync-vendor.yml`. **Never edit by hand**, except
   the local shims `lib/utils.ts`, `ThemePreviewCircles.ts`,
@@ -49,7 +53,7 @@ gracefully when they're absent, so most site work doesn't need them.
 
 - `effect` is pinned to the exact version t3code uses (currently `4.0.5`) —
   the vendored `themePalette.ts` depends on Effect v4 APIs. Do not bump it
-  independently. `gt-react` is pinned the same way (currently `11.4.18`, from
+  independently. `gt-react` is pinned the same way (currently `12.0.0-samsara.15`, from
   t3code's `apps/web/package.json`) for its `msg()` message strings.
 - The site styles itself with T3Code's `--app-theme-*` CSS variables (see
   `src/layouts/Layout.astro`); prefer the mapped Tailwind tokens
