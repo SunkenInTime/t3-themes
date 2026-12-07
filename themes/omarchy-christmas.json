@@ -1,5 +1,5 @@
 {
-  "name": "Omarchy Christmas",
+  "name": "Omarchy Ethereal Christmas",
   "appearance": "dark",
   "canvas": "#060B1E",
   "accent": "#7d82d9",
@@ -32,5 +32,5 @@
   "version": 1,
   "id": "omarchy-christmas",
   "author": "gal101",
-  "description": "Snow, Santa, a glowing tree and animated Christmas lights. Customize individual effects in the CSS."
+  "description": "Omarchy Ethereal colors with snow, Santa, a glowing tree and animated lights. Customize individual effects in the CSS."
 }
