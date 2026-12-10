@@ -18,7 +18,7 @@
     "codeBackground": "#181825",
     "codeForeground": "#cdd6f4",
     "error": "#f38ba8",
-    "errorForeground": "#11111b",
+    "errorForeground": "#cdd6f4",
     "errorSurface": "#33202c",
     "focus": "#cba6f7",
     "iconMuted": "#7f849c",
@@ -64,10 +64,10 @@
     "toolbarControlHover": "#313244",
     "toolbarForeground": "#cdd6f4",
     "update": "#89b4fa",
-    "updateForeground": "#11111b",
+    "updateForeground": "#cdd6f4",
     "updateSurface": "#202a3d",
     "warning": "#fab387",
-    "warningForeground": "#11111b",
+    "warningForeground": "#cdd6f4",
     "warningSurface": "#342722"
   },
   "variants": {
@@ -82,7 +82,7 @@
       "codeBackground": "#e6e9ef",
       "codeForeground": "#4c4f69",
       "error": "#d20f39",
-      "errorForeground": "#ffffff",
+      "errorForeground": "#4c4f69",
       "errorSurface": "#f9dfe6",
       "focus": "#8839ef",
       "iconMuted": "#8c8fa1",
@@ -128,10 +128,10 @@
       "toolbarControlHover": "#ccd0da",
       "toolbarForeground": "#4c4f69",
       "update": "#1e66f5",
-      "updateForeground": "#ffffff",
+      "updateForeground": "#4c4f69",
       "updateSurface": "#dce8fe",
       "warning": "#df8e1d",
-      "warningForeground": "#ffffff",
+      "warningForeground": "#4c4f69",
       "warningSurface": "#f8ecd8"
     }
   },
