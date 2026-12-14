@@ -6,7 +6,7 @@
   "author": "Gabriel-p",
   "description": "A dark T3 Code theme based on Sublime Text's Mariana color scheme",
   "canvas": "#353c45",
-  "accent": "#3d9288",
+  "accent": "#2f7a72",
   "colors": {
     "canvas": "#353c45",
     "chrome": "#2e3238",
@@ -24,7 +24,7 @@
     "border": "#4f565e",
     "input": "#2e3238",
     "focus": "#43aece",
-    "accent": "#3d9288",
+    "accent": "#2f7a72",
     "accentForeground": "#ffffff",
     "accentSurface": "#2f4a4b",
     "accentSurfaceForeground": "#a3d7d9",
