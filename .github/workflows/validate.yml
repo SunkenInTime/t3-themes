@@ -2,6 +2,10 @@ name: Validate
 
 on:
   pull_request:
+    # ready_for_review on top of the defaults: auto-merge skips drafts and
+    # runs when Validate finishes, so a draft marked ready with no new push
+    # would otherwise wait for the hours-late cron backstop.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
