@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "id": "blume",
+  "name": "Blume",
+  "appearance": "dark",
+  "author": "chrislaupama",
+  "description": "Soft neutral greys with five bright accents, in matching dark and light modes.",
+  "colors": {
+    "canvas": "oklch(0.243715 0.005872 271.171)",
+    "chrome": "oklch(0.213621 0.006075 271.124)",
+    "toolbar": "oklch(0.243715 0.005872 271.171)",
+    "toolbarForeground": "oklch(0.925317 0.005493 274.962)",
+    "toolbarBorder": "oklch(0.317115 0.009313 268.373)",
+    "toolbarControl": "oklch(0.313718 0.007234 274.742)",
+    "toolbarControlForeground": "oklch(0.925317 0.005493 274.962)",
+    "toolbarControlHover": "oklch(0.336943 0.005404 271.255)",
+    "surface": "oklch(0.243715 0.005872 271.171)",
+    "surfaceRaised": "oklch(0.280098 0.006214 258.357)",
+    "surfaceOverlay": "oklch(0.313318 0.005505 271.239)",
+    "text": "oklch(0.925317 0.005493 274.962)",
+    "textMuted": "oklch(0.757915 0.007171 277.128)",
+    "border": "oklch(0.317115 0.009313 268.373)",
+    "input": "oklch(0.364762 0.008643 276.923)",
+    "focus": "oklch(0.7 0.16 287)",
+    "accent": "oklch(0.57 0.2 287)",
+    "accentForeground": "oklch(1 0 0)",
+    "secondary": "oklch(0.353241 0.008715 276.908)",
+    "secondaryForeground": "oklch(0.925317 0.005493 274.962)",
+    "muted": "oklch(0.260923 0.007586 274.661)",
+    "mutedForeground": "oklch(0.757915 0.007171 277.128)",
+    "placeholder": "oklch(0.745 0.005902 274.93)",
+    "secondaryLabel": "oklch(0.757915 0.007171 277.128)",
+    "iconMuted": "oklch(0.686636 0.005924 274.928)",
+    "error": "oklch(0.7 0.16 27)",
+    "errorForeground": "oklch(0.81 0.106 27)",
+    "errorSurface": "oklch(0.285 0.028 27)",
+    "warning": "oklch(0.7 0.16 342)",
+    "warningForeground": "oklch(0.81 0.11 342)",
+    "warningSurface": "oklch(0.285 0.028 342)",
+    "update": "oklch(0.7 0.16 342)",
+    "updateForeground": "oklch(0.81 0.11 342)",
+    "updateSurface": "oklch(0.285 0.028 342)",
+    "accentSurface": "oklch(0.312739 0.007664 264.457)",
+    "accentSurfaceForeground": "oklch(0.925317 0.005493 274.962)",
+    "messageSurface": "oklch(0.260923 0.007586 274.661)",
+    "messageForeground": "oklch(0.925317 0.005493 274.962)",
+    "messageAction": "oklch(0.57 0.2 287)",
+    "messageActionForeground": "oklch(1 0 0)",
+    "messageActionHover": "oklch(0.51 0.2 287)",
+    "codeBackground": "oklch(0.313718 0.007234 274.742)",
+    "codeForeground": "oklch(0.925317 0.005493 274.962)",
+    "searchMatchBackground": "oklch(0.42 0.08 342)",
+    "searchMatchForeground": "oklch(0.925317 0.005493 274.962)",
+    "searchMatchActiveBackground": "oklch(0.7 0.16 342)",
+    "searchMatchActiveForeground": "oklch(0.19 0.03 342)",
+    "sidebar": "oklch(0.213621 0.006075 271.124)",
+    "sidebarForeground": "oklch(0.925317 0.005493 274.962)",
+    "sidebarMutedForeground": "oklch(0.757915 0.007171 277.128)",
+    "sidebarControlSurface": "oklch(0.213621 0.006075 271.124)",
+    "sidebarRowHover": "oklch(0.260923 0.007586 274.661)",
+    "sidebarRowActive": "oklch(0.324607 0.007591 264.463)",
+    "sidebarRowSelected": "oklch(0.324607 0.007591 264.463)",
+    "sidebarBorder": "oklch(0.317115 0.009313 268.373)",
+    "terminalBackground": "oklch(0.213621 0.006075 271.124)",
+    "terminalForeground": "oklch(0.925317 0.005493 274.962)",
+    "terminalCursor": "oklch(0.7 0.16 287)",
+    "terminalSelection": "oklch(0.42 0.08 342)",
+    "terminalScrollbar": "oklch(0.527717 0.008171 268.486)",
+    "terminalScrollbarHover": "oklch(0.555277 0.011389 267.29)"
+  },
+  "variants": {
+    "light": {
+      "canvas": "oklch(0.976139 0 0)",
+      "chrome": "oklch(0.952413 0.001331 286.374)",
+      "toolbar": "oklch(0.970714 0.002651 286.35)",
+      "toolbarForeground": "oklch(0.305955 0.003545 286.188)",
+      "toolbarBorder": "oklch(0.91279 0 0)",
+      "toolbarControl": "oklch(0.92219 0.001342 286.373)",
+      "toolbarControlForeground": "oklch(0.305955 0.003545 286.188)",
+      "toolbarControlHover": "oklch(0.900601 0 0)",
+      "surface": "oklch(0.976139 0 0)",
+      "surfaceRaised": "oklch(0.952413 0.001331 286.374)",
+      "surfaceOverlay": "oklch(1 0 0)",
+      "text": "oklch(0.222129 0 0)",
+      "textMuted": "oklch(0.475458 0.003172 286.278)",
+      "border": "oklch(0.91279 0 0)",
+      "input": "oklch(1 0 0)",
+      "focus": "oklch(0.55 0.16 287)",
+      "accent": "oklch(0.55 0.19 287)",
+      "accentForeground": "oklch(1 0 0)",
+      "secondary": "oklch(0.92219 0.001342 286.373)",
+      "secondaryForeground": "oklch(0.305955 0.003545 286.188)",
+      "muted": "oklch(0.952413 0.001331 286.374)",
+      "mutedForeground": "oklch(0.475458 0.003172 286.278)",
+      "placeholder": "oklch(0.54 0.002946 286.316)",
+      "secondaryLabel": "oklch(0.475458 0.003172 286.278)",
+      "iconMuted": "oklch(0.475458 0.003172 286.278)",
+      "error": "oklch(0.55 0.16 27)",
+      "errorForeground": "oklch(0.47 0.13 27)",
+      "errorSurface": "oklch(0.95 0.023 27)",
+      "warning": "oklch(0.55 0.16 342)",
+      "warningForeground": "oklch(0.47 0.13 342)",
+      "warningSurface": "oklch(0.95 0.03 342)",
+      "update": "oklch(0.55 0.16 342)",
+      "updateForeground": "oklch(0.47 0.13 342)",
+      "updateSurface": "oklch(0.95 0.03 342)",
+      "accentSurface": "oklch(0.931283 0.001339 286.374)",
+      "accentSurfaceForeground": "oklch(0.222129 0 0)",
+      "messageSurface": "oklch(0.952413 0.001331 286.374)",
+      "messageForeground": "oklch(0.305955 0.003545 286.188)",
+      "messageAction": "oklch(0.55 0.19 287)",
+      "messageActionForeground": "oklch(1 0 0)",
+      "messageActionHover": "oklch(0.48 0.18 287)",
+      "codeBackground": "oklch(0.961151 0 0)",
+      "codeForeground": "oklch(0.305955 0.003545 286.188)",
+      "searchMatchBackground": "oklch(0.89 0.06 342)",
+      "searchMatchForeground": "oklch(0.222129 0 0)",
+      "searchMatchActiveBackground": "oklch(0.55 0.16 342)",
+      "searchMatchActiveForeground": "oklch(1 0 0)",
+      "sidebar": "oklch(0.952413 0.001331 286.374)",
+      "sidebarForeground": "oklch(0.305955 0.003545 286.188)",
+      "sidebarMutedForeground": "oklch(0.475458 0.003172 286.278)",
+      "sidebarControlSurface": "oklch(0.952413 0.001331 286.374)",
+      "sidebarRowHover": "oklch(0.931283 0.001339 286.374)",
+      "sidebarRowActive": "oklch(0.910032 0.001346 286.373)",
+      "sidebarRowSelected": "oklch(0.910032 0.001346 286.373)",
+      "sidebarBorder": "oklch(0.91279 0 0)",
+      "terminalBackground": "oklch(0.976139 0 0)",
+      "terminalForeground": "oklch(0.305955 0.003545 286.188)",
+      "terminalCursor": "oklch(0.55 0.16 287)",
+      "terminalSelection": "oklch(0.89 0.06 342)",
+      "terminalScrollbar": "oklch(0.861862 0.005466 286.284)",
+      "terminalScrollbarHover": "oklch(0.672909 0.003148 264.537)"
+    }
+  },
+  "css": "/* Blume\n   Surfaces: Cubi. Accents: one OKLCH family, five hues, five steps.\n   Hues share a lightness and a target chroma at each step, so they sit\n   together. Lime fills are lifted, because lime turns olive when dark.\n   Hues: purple 287, pink 342, lime 125, red 27, blue 232.\n   Steps: --blume-<hue> (fills, dots), -strong (hover/pressed),\n   -text (labels on surfaces), -muted (highlights), -soft (tints).\n   Buttons: --blume-purple-fill and -fill-hover, deep enough for white text.\n   Neutral: --blume-code-bg (text colour at low alpha behind inline code).\n   Roles: purple = primary/working, pink = attention/selection,\n   lime = done, red = failed/destructive, blue = file names. */\n\n.dark {\n  --blume-purple: oklch(0.7 0.16 287);\n  --blume-pink: oklch(0.7 0.16 342);\n  --blume-lime: oklch(0.79 0.18 125);\n  --blume-red: oklch(0.7 0.16 27);\n  --blume-blue: oklch(0.7 0.141 232);\n  --blume-purple-strong: oklch(0.62 0.17 287);\n  --blume-pink-strong: oklch(0.62 0.17 342);\n  --blume-lime-strong: oklch(0.62 0.154 125);\n  --blume-red-strong: oklch(0.62 0.17 27);\n  --blume-blue-strong: oklch(0.62 0.125 232);\n  --blume-purple-text: oklch(0.81 0.099 287);\n  --blume-pink-text: oklch(0.81 0.11 342);\n  --blume-lime-text: oklch(0.81 0.11 125);\n  --blume-red-text: oklch(0.81 0.106 27);\n  --blume-blue-text: oklch(0.81 0.11 232);\n  --blume-purple-muted: oklch(0.42 0.08 287);\n  --blume-pink-muted: oklch(0.42 0.08 342);\n  --blume-lime-muted: oklch(0.42 0.08 125);\n  --blume-red-muted: oklch(0.42 0.08 27);\n  --blume-blue-muted: oklch(0.42 0.08 232);\n  --blume-purple-soft: oklch(0.285 0.028 287);\n  --blume-pink-soft: oklch(0.285 0.028 342);\n  --blume-lime-soft: oklch(0.285 0.028 125);\n  --blume-red-soft: oklch(0.285 0.028 27);\n  --blume-blue-soft: oklch(0.285 0.028 232);\n  --blume-purple-fill: oklch(0.57 0.2 287);\n  --blume-purple-fill-hover: oklch(0.51 0.2 287);\n  --blume-on-fill: #ffffff;\n  --blume-code-bg: oklch(0.925317 0.005493 274.962 / 0.08);\n}\n\n:root:not(.dark) {\n  --blume-purple: oklch(0.55 0.16 287);\n  --blume-pink: oklch(0.55 0.16 342);\n  --blume-lime: oklch(0.6 0.149 125);\n  --blume-red: oklch(0.55 0.16 27);\n  --blume-blue: oklch(0.55 0.11 232);\n  --blume-purple-strong: oklch(0.48 0.16 287);\n  --blume-pink-strong: oklch(0.48 0.16 342);\n  --blume-lime-strong: oklch(0.48 0.119 125);\n  --blume-red-strong: oklch(0.48 0.16 27);\n  --blume-blue-strong: oklch(0.48 0.096 232);\n  --blume-purple-text: oklch(0.47 0.13 287);\n  --blume-pink-text: oklch(0.47 0.13 342);\n  --blume-lime-text: oklch(0.47 0.116 125);\n  --blume-red-text: oklch(0.47 0.13 27);\n  --blume-blue-text: oklch(0.47 0.094 232);\n  --blume-purple-muted: oklch(0.89 0.054 287);\n  --blume-pink-muted: oklch(0.89 0.06 342);\n  --blume-lime-muted: oklch(0.89 0.06 125);\n  --blume-red-muted: oklch(0.89 0.056 27);\n  --blume-blue-muted: oklch(0.89 0.06 232);\n  --blume-purple-soft: oklch(0.95 0.023 287);\n  --blume-pink-soft: oklch(0.95 0.03 342);\n  --blume-lime-soft: oklch(0.95 0.03 125);\n  --blume-red-soft: oklch(0.95 0.023 27);\n  --blume-blue-soft: oklch(0.95 0.027 232);\n  --blume-purple-fill: oklch(0.55 0.19 287);\n  --blume-purple-fill-hover: oklch(0.48 0.18 287);\n  --blume-on-fill: #ffffff;\n  --blume-code-bg: oklch(0.222129 0 0 / 0.06);\n}\n\n/* Semantic aliases (same names in both modes) */\n:root {\n  --blume-primary: var(--blume-purple);\n  --blume-primary-strong: var(--blume-purple-strong);\n  --blume-attention: var(--blume-pink);\n  --blume-done: var(--blume-lime);\n  --blume-danger: var(--blume-red);\n  --blume-track-on: var(--blume-purple-fill);\n  --blume-track-off: var(--input);\n}\n\n.dark, :root:not(.dark) {\n  --success: var(--blume-lime) !important;\n  --success-foreground: var(--blume-lime-text) !important;\n  --color-success: var(--blume-lime) !important;\n  --color-success-foreground: var(--blume-lime-text) !important;\n  --info: var(--blume-purple) !important;\n  --info-foreground: var(--blume-purple-text) !important;\n  --color-info: var(--blume-purple) !important;\n  --color-info-foreground: var(--blume-purple-text) !important;\n}\n\n/* Added/removed line counts. Skips the app's colour-blind diff option. */\n:root:not([data-diff-color-scheme=\"blue-orange\"]) {\n  --diff-addition-foreground: var(--blume-lime-text) !important;\n  --diff-deletion-foreground: var(--blume-red-text) !important;\n}\n\n::selection { background: var(--blume-pink-muted); }\n\n/* Inline code */\n.chat-markdown :not(pre) > code {\n  background: var(--blume-code-bg) !important;\n  color: var(--blume-pink-text) !important;\n  border: none !important;\n  border-radius: 4px;\n  padding: 0.1em 0.35em;\n  font-size: 0.9em;\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\n\n/* Same inline code colours while typing */\n.composer-tiptap :not(pre) > code {\n  background: var(--blume-code-bg) !important;\n  color: var(--blume-pink-text) !important;\n}\n\n/* Switches and sliders */\n[data-slot=\"switch\"][data-checked] { background-color: var(--blume-track-on) !important; }\n[data-slot=\"switch\"][data-unchecked],\n[data-slot=\"switch\"][data-mixed] { background-color: var(--blume-track-off) !important; }\n[data-slot=\"switch\"][data-checked] [data-slot=\"switch-thumb\"],\n[data-slot=\"switch-thumb\"][data-checked] { background-color: #ffffff !important; }\n.settings-slider::-webkit-slider-runnable-track {\n  background: linear-gradient(to right, var(--blume-track-on) 0 var(--settings-slider-fill-position), var(--blume-track-off) var(--settings-slider-fill-position) 100%) !important;\n}\n.settings-slider::-moz-range-track { background: var(--blume-track-off) !important; }\n.settings-slider::-moz-range-progress { background: var(--blume-track-on) !important; }\n\n/* Composer: send button (purple) */\n[data-chat-composer-form] button[type=\"submit\"]:not(:disabled) {\n  background-color: var(--blume-purple-fill) !important;\n  color: var(--blume-on-fill) !important;\n  box-shadow: 0 2px 8px -2px color-mix(in oklch, var(--blume-purple-fill) 45%, transparent) !important;\n  transition: background-color 120ms ease, box-shadow 120ms ease !important;\n}\n[data-chat-composer-form] button[type=\"submit\"]:not(:disabled):hover {\n  background-color: var(--blume-purple-fill-hover) !important;\n}\n\n/* Purple text and icons stay light enough to read on the background */\n[class~=\"text-primary\"],\n[class~=\"aria-pressed:text-primary\"][aria-pressed=\"true\"],\n[class~=\"hover:text-primary\"]:hover { color: var(--blume-purple-text) !important; }\n\n/* Composer: stop button (pink key, pink stop square) */\n[data-chat-composer-form] button[aria-label^=\"Stop\"] {\n  background-color: var(--blume-pink-soft) !important;\n  color: var(--blume-pink) !important;\n  box-shadow: inset 0 0 0 1px var(--blume-pink-muted) !important;\n  transition: background-color 120ms ease !important;\n}\n[data-chat-composer-form] button[aria-label^=\"Stop\"]:hover:not(:disabled) {\n  background-color: var(--blume-pink-muted) !important;\n  color: var(--blume-pink-text) !important;\n}\n\n/* File names in chat (file link chips) */\n.chat-markdown .chat-markdown-file-link,\n.chat-markdown .chat-markdown-file-link * {\n  --context-chip-accent: var(--blume-blue) !important;\n  --context-chip-ink: var(--blume-blue-text) !important;\n  --context-chip-message-ink: var(--blume-blue-text) !important;\n  --document-icon-stroke: var(--blume-blue-text) !important;\n  color: var(--blume-blue-text) !important;\n}\n.chat-markdown .chat-markdown-file-link code {\n  background: var(--blume-code-bg) !important;\n  color: var(--blume-blue-text) !important;\n}\n.chat-markdown .chat-markdown-file-link:hover,\n.chat-markdown .chat-markdown-file-link:hover * {\n  color: var(--blume-blue) !important;\n}\n\n/* File names in your messages, sent or being typed (@-mentioned and attached) */\n:is(.user-message-markdown, .composer-tiptap) [data-slot=\"context-chip\"]:is(\n  [class*=\"--context-chip-file\"],\n  [class*=\"--context-chip-mention\"],\n  [class*=\"--context-chip-doc-\"],\n  [class*=\"--context-chip-image\"],\n  [class*=\"--context-chip-video\"]\n):not([data-state=\"invalid\"], [data-state=\"unresolved\"]) {\n  --context-chip-accent: var(--blume-blue) !important;\n  --context-chip-ink: var(--blume-blue-text) !important;\n  --context-chip-message-ink: var(--blume-blue-text) !important;\n  --document-icon-stroke: var(--blume-blue-text) !important;\n  color: var(--blume-blue-text) !important;\n}\n\n/* File names in expanded tool steps (edit/write paths) */\n:is([data-timeline-row-kind=\"work\"], [data-work-entry-id]) div[class~=\"wrap-anywhere\"][class~=\"font-mono\"],\n:is([data-timeline-row-kind=\"work\"], [data-work-entry-id]) ul[class~=\"font-mono\"] > li {\n  color: var(--blume-blue-text) !important;\n}\n\n/* Status colours, app-wide. The app hard-codes these. Matching its dark:\n   class leaves project icon colours and issue labels alone. */\n[class~=\"dark:text-emerald-300/90\"],\n[class~=\"group/sidebar-row\"]:hover [class~=\"dark:group-hover/sidebar-row:text-emerald-300/90\"] { color: var(--blume-lime-text) !important; }\n[class~=\"dark:text-violet-300/90\"],\n[class~=\"dark:text-sky-300/80\"],\n[class~=\"dark:text-teal-300/90\"],\n[class~=\"text-amber-500\"],\n[class~=\"group/sidebar-row\"]:hover [class~=\"dark:group-hover/sidebar-row:text-violet-300/90\"] { color: var(--blume-purple-text) !important; }\n[class~=\"dark:text-amber-300/90\"],\n[class~=\"dark:text-amber-400/90\"],\n[class~=\"dark:text-amber-400/80\"],\n[class~=\"dark:text-indigo-300/90\"],\n[class~=\"dark:text-indigo-300\"] { color: var(--blume-pink-text) !important; }\n[class~=\"dark:text-red-300/90\"],\n[class~=\"group/sidebar-row\"]:hover [class~=\"dark:group-hover/sidebar-row:text-red-300/90\"] { color: var(--blume-red-text) !important; }\n\n/* Status dots */\n[class~=\"dark:bg-emerald-300/90\"],\n[class~=\"-right-1\"][class~=\"size-1.5\"][class~=\"bg-emerald-500\"] { background-color: var(--blume-lime) !important; }\n[class~=\"dark:bg-sky-300/80\"],\n[class~=\"dark:bg-violet-300/90\"],\n[class~=\"-right-1\"][class~=\"size-1.5\"][class~=\"bg-sky-500\"] { background-color: var(--blume-purple) !important; }\n[class~=\"dark:bg-amber-300/90\"],\n[class~=\"dark:bg-indigo-300/90\"] { background-color: var(--blume-pink) !important; }\n[class~=\"dark:bg-red-300/90\"] { background-color: var(--blume-red) !important; }\n\n/* Pull request approvals and chips */\n[class~=\"dark:ring-emerald-400\"] { --tw-ring-color: var(--blume-lime) !important; }\n[class*=\"dark:ring-[color-mix(in_srgb,var(--color-emerald-400)\"] { --tw-ring-color: color-mix(in srgb, var(--blume-lime) 35%, var(--background)) !important; }\n[class~=\"dark:fill-emerald-400\"] { fill: var(--blume-lime) !important; }\n:root {\n  --context-chip-pr-open: var(--blume-lime-text) !important;\n  --context-chip-pr-merged: var(--blume-purple-text) !important;\n  --context-chip-pr-closed: var(--blume-red-text) !important;\n}\n\n/* Note, Tip, Important, Warning and Caution callouts in chat */\n.chat-markdown [data-markdown-alert=\"note\" i] { --blume-alert: var(--blume-blue); --blume-alert-text: var(--blume-blue-text); }\n.chat-markdown [data-markdown-alert=\"tip\" i] { --blume-alert: var(--blume-lime); --blume-alert-text: var(--blume-lime-text); }\n.chat-markdown [data-markdown-alert=\"important\" i] { --blume-alert: var(--blume-purple); --blume-alert-text: var(--blume-purple-text); }\n.chat-markdown [data-markdown-alert=\"warning\" i] { --blume-alert: var(--blume-pink); --blume-alert-text: var(--blume-pink-text); }\n.chat-markdown [data-markdown-alert=\"caution\" i] { --blume-alert: var(--blume-red); --blume-alert-text: var(--blume-red-text); }\n.chat-markdown [data-markdown-alert]:is([data-markdown-alert=\"note\" i], [data-markdown-alert=\"tip\" i], [data-markdown-alert=\"important\" i], [data-markdown-alert=\"warning\" i], [data-markdown-alert=\"caution\" i]) { border-color: var(--blume-alert) !important; }\n.chat-markdown [data-markdown-alert] > [data-markdown-alert-label] { color: var(--blume-alert-text, var(--blume-purple-text)) !important; }\n\n/* Code block tokens */\n:root:not(.dark) {\n  --blume-code-variable: oklch(0.305955 0.003545 286.188);\n  --blume-code-punctuation: oklch(0.475458 0.003172 286.278);\n  --blume-code-comment: oklch(0.5 0.006 286);\n  --blume-code-keyword: var(--blume-purple-text);\n  --blume-code-function: var(--blume-blue-text);\n  --blume-code-string: var(--blume-lime-text);\n  --blume-code-constant: var(--blume-pink-text);\n  --blume-code-deleted: var(--blume-red-text);\n}\n:root.dark {\n  --blume-code-variable: oklch(0.925317 0.005493 274.962);\n  --blume-code-punctuation: oklch(0.757915 0.007171 277.128);\n  --blume-code-comment: oklch(0.72 0.012 277);\n  --blume-code-keyword: var(--blume-purple-text);\n  --blume-code-function: var(--blume-blue-text);\n  --blume-code-string: var(--blume-lime-text);\n  --blume-code-constant: var(--blume-pink-text);\n  --blume-code-deleted: var(--blume-red-text);\n}\n\n/* Code block syntax. Purple: keywords and tags. Blue: functions and links.\n   Lime: strings. Pink: types, numbers and constants. Names stay neutral. */\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#ff678d\"], [style*=\"color: rgb(255, 103, 141)\"], [style*=\"color:#ffab16\"], [style*=\"color: rgb(255, 171, 22)\"], [style*=\"color:#ff855e\"], [style*=\"color: rgb(255, 133, 94)\"]) { color: var(--blume-code-keyword) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#9d6afb\"], [style*=\"color: rgb(157, 106, 251)\"], [style*=\"color:#009fff\"], [style*=\"color: rgb(0, 159, 255)\"], [style*=\"color:#60d199\"], [style*=\"color: rgb(96, 209, 153)\"], [style*=\"color:#69b1ff\"], [style*=\"color: rgb(105, 177, 255)\"]) { color: var(--blume-code-function) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#5ecc71\"], [style*=\"color: rgb(94, 204, 113)\"], [style*=\"color:#64d1db\"], [style*=\"color: rgb(100, 209, 219)\"], [style*=\"color:#07c480\"], [style*=\"color: rgb(7, 196, 128)\"], [style*=\"color:#0dbe4e\"], [style*=\"color: rgb(13, 190, 78)\"], [style*=\"color:#86c427\"], [style*=\"color: rgb(134, 196, 39)\"]) { color: var(--blume-code-string) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#ffd452\"], [style*=\"color: rgb(255, 212, 82)\"], [style*=\"color:#68cdf2\"], [style*=\"color: rgb(104, 205, 242)\"], [style*=\"color:#61d5c0\"], [style*=\"color: rgb(97, 213, 192)\"], [style*=\"color:#d568ea\"], [style*=\"color: rgb(213, 104, 234)\"], [style*=\"color:#ffca00\"], [style*=\"color: rgb(255, 202, 0)\"], [style*=\"color:#e130ac\"], [style*=\"color: rgb(225, 48, 172)\"]) { color: var(--blume-code-constant) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#ffa359\"], [style*=\"color: rgb(255, 163, 89)\"], [style*=\"color:#a3a3a3\"], [style*=\"color: rgb(163, 163, 163)\"], [style*=\"color:#fafafa\"], [style*=\"color: rgb(250, 250, 250)\"]) { color: var(--blume-code-variable) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#08c0ef\"], [style*=\"color: rgb(8, 192, 239)\"], [style*=\"color:#636363\"], [style*=\"color: rgb(99, 99, 99)\"]) { color: var(--blume-code-punctuation) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#737373\"], [style*=\"color: rgb(115, 115, 115)\"]) { color: var(--blume-code-comment) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#ff2e3f\"], [style*=\"color: rgb(255, 46, 63)\"]) { color: var(--blume-code-deleted) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#b12251\"], [style*=\"color: rgb(177, 34, 81)\"], [style*=\"color:#d32a61\"], [style*=\"color: rgb(211, 42, 97)\"], [style*=\"color:#7e540e\"], [style*=\"color: rgb(126, 84, 14)\"], [style*=\"color:#d5901c\"], [style*=\"color: rgb(213, 144, 28)\"], [style*=\"color:#a43d23\"], [style*=\"color: rgb(164, 61, 35)\"], [style*=\"color:#d5512f\"], [style*=\"color: rgb(213, 81, 47)\"]) { color: var(--blume-code-keyword) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#693acf\"], [style*=\"color: rgb(105, 58, 207)\"], [style*=\"color:#00609f\"], [style*=\"color: rgb(0, 96, 159)\"], [style*=\"color:#009fff\"], [style*=\"color: rgb(0, 159, 255)\"], [style*=\"color:#0e6944\"], [style*=\"color: rgb(14, 105, 68)\"], [style*=\"color:#18a46c\"], [style*=\"color: rgb(24, 164, 108)\"], [style*=\"color:#0d4c7d\"], [style*=\"color: rgb(13, 76, 125)\"], [style*=\"color:#1a85d4\"], [style*=\"color: rgb(26, 133, 212)\"]) { color: var(--blume-code-function) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#106a2b\"], [style*=\"color: rgb(16, 106, 43)\"], [style*=\"color:#199f43\"], [style*=\"color: rgb(25, 159, 67)\"], [style*=\"color:#0d6971\"], [style*=\"color: rgb(13, 105, 113)\"], [style*=\"color:#17a5af\"], [style*=\"color: rgb(23, 165, 175)\"], [style*=\"color:#486416\"], [style*=\"color: rgb(72, 100, 22)\"], [style*=\"color:#77a42a\"], [style*=\"color: rgb(119, 164, 42)\"]) { color: var(--blume-code-string) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#735b02\"], [style*=\"color: rgb(115, 91, 2)\"], [style*=\"color:#d5a910\"], [style*=\"color: rgb(213, 169, 16)\"], [style*=\"color:#0b5267\"], [style*=\"color: rgb(11, 82, 103)\"], [style*=\"color:#1ca1c7\"], [style*=\"color: rgb(28, 161, 199)\"], [style*=\"color:#0b685b\"], [style*=\"color: rgb(11, 104, 91)\"], [style*=\"color:#16a994\"], [style*=\"color: rgb(22, 169, 148)\"], [style*=\"color:#912ba7\"], [style*=\"color: rgb(145, 43, 167)\"], [style*=\"color:#a631be\"], [style*=\"color: rgb(166, 49, 190)\"], [style*=\"color:#a6287e\"], [style*=\"color: rgb(166, 40, 126)\"], [style*=\"color:#bd2e90\"], [style*=\"color: rgb(189, 46, 144)\"]) { color: var(--blume-code-constant) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#8f4e17\"], [style*=\"color: rgb(143, 78, 23)\"], [style*=\"color:#d47628\"], [style*=\"color: rgb(212, 118, 40)\"], [style*=\"color:#0a0a0a\"], [style*=\"color: rgb(10, 10, 10)\"]) { color: var(--blume-code-variable) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#006781\"], [style*=\"color: rgb(0, 103, 129)\"], [style*=\"color:#08c0ef\"], [style*=\"color: rgb(8, 192, 239)\"], [style*=\"color:#4b4b4b\"], [style*=\"color: rgb(75, 75, 75)\"], [style*=\"color:#636363\"], [style*=\"color: rgb(99, 99, 99)\"]) { color: var(--blume-code-punctuation) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#5c5c5c\"], [style*=\"color: rgb(92, 92, 92)\"], [style*=\"color:#737373\"], [style*=\"color: rgb(115, 115, 115)\"], [style*=\"color:#8a8a8a\"], [style*=\"color: rgb(138, 138, 138)\"]) { color: var(--blume-code-comment) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki span:is([style*=\"color:#b3242c\"], [style*=\"color: rgb(179, 36, 44)\"], [style*=\"color:#d52c36\"], [style*=\"color: rgb(213, 44, 54)\"]) { color: var(--blume-code-deleted) !important; }\n:is(.chat-markdown, .composer-tiptap) .chat-markdown-shiki pre { color: var(--blume-code-variable) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) :is([data-language=\"diff\" i], [data-language=\"patch\" i]) .chat-markdown-shiki span:is([style*=\"color:#ff678d\"], [style*=\"color: rgb(255, 103, 141)\"], [style*=\"color:#bcb7fe\"], [style*=\"color: rgb(188, 183, 254)\"]) { color: var(--blume-code-punctuation) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) :is([data-language=\"diff\" i], [data-language=\"patch\" i]) .chat-markdown-shiki span:is([style*=\"color:#b12251\"], [style*=\"color: rgb(177, 34, 81)\"], [style*=\"color:#d32a61\"], [style*=\"color: rgb(211, 42, 97)\"], [style*=\"color:#584c9f\"], [style*=\"color: rgb(88, 76, 159)\"]) { color: var(--blume-code-punctuation) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) :is([data-language=\"diff\" i], [data-language=\"patch\" i], [data-language=\"ansi\" i]) .chat-markdown-shiki span:is([style*=\"color:#0e6944\"], [style*=\"color: rgb(14, 105, 68)\"], [style*=\"color:#18a46c\"], [style*=\"color: rgb(24, 164, 108)\"]) { color: var(--blume-code-string) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) :is([data-language=\"ansi\" i]) .chat-markdown-shiki span:is([style*=\"color:#08c0ef\"], [style*=\"color: rgb(8, 192, 239)\"]) { color: var(--blume-code-function) !important; }\n:root:not(.dark) :is(.chat-markdown, .composer-tiptap) :is([data-language=\"ansi\" i]) .chat-markdown-shiki span:is([style*=\"color:#1ca1c7\"], [style*=\"color: rgb(28, 161, 199)\"]) { color: var(--blume-code-function) !important; }\n:root.dark :is(.chat-markdown, .composer-tiptap) :is([data-language=\"ansi\" i]) .chat-markdown-shiki span:is([style*=\"color:#171717\"], [style*=\"color: rgb(23, 23, 23)\"]) { color: var(--blume-code-comment) !important; }\n\n/* Diff view: line numbers, change bars and changed words. The view is sealed\n   off, but colour variables pass into it. Skips the app's colour-blind diff\n   option. */\n:root:not([data-diff-color-scheme=\"blue-orange\"]) {\n  --diffs-addition-color-override: var(--blume-lime);\n  --diffs-deletion-color-override: var(--blume-red);\n  --diffs-modified-color-override: var(--blume-blue);\n  --diffs-fg-number-addition-override: var(--blume-lime-text);\n  --diffs-fg-number-deletion-override: var(--blume-red-text);\n}\n:root.dark:not([data-diff-color-scheme=\"blue-orange\"]) {\n  --diffs-addition-color-override: var(--blume-lime-strong);\n  --diffs-deletion-color-override: var(--blume-red-strong);\n}\n",
+  "syntax": {
+    "light": {
+      "foreground": {
+        "color": "#2f2f31"
+      },
+      "comment": {
+        "color": "#636367"
+      },
+      "comment.doc": {
+        "color": "#636367"
+      },
+      "string": {
+        "color": "#4c6504"
+      },
+      "string.escape": {
+        "color": "#89386f"
+      },
+      "string.regex": {
+        "color": "#4c6504"
+      },
+      "string.special": {
+        "color": "#89386f"
+      },
+      "string.special.symbol": {
+        "color": "#89386f"
+      },
+      "number": {
+        "color": "#89386f"
+      },
+      "constant": {
+        "color": "#89386f"
+      },
+      "boolean": {
+        "color": "#89386f"
+      },
+      "keyword": {
+        "color": "#584c9f"
+      },
+      "keyword.operator": {
+        "color": "#5c5c5e"
+      },
+      "function": {
+        "color": "#066386"
+      },
+      "function.method": {
+        "color": "#066386"
+      },
+      "function.builtin": {
+        "color": "#066386"
+      },
+      "function.special.definition": {
+        "color": "#066386"
+      },
+      "function.call": {
+        "color": "#066386"
+      },
+      "type": {
+        "color": "#89386f"
+      },
+      "type.builtin": {
+        "color": "#89386f"
+      },
+      "constructor": {
+        "color": "#89386f"
+      },
+      "variable": {
+        "color": "#2f2f31"
+      },
+      "variable.builtin": {
+        "color": "#584c9f"
+      },
+      "variable.member": {
+        "color": "#2f2f31"
+      },
+      "variable.parameter": {
+        "color": "#2f2f31"
+      },
+      "variable.special": {
+        "color": "#584c9f"
+      },
+      "property": {
+        "color": "#2f2f31"
+      },
+      "property.css": {
+        "color": "#066386"
+      },
+      "property.definition": {
+        "color": "#066386"
+      },
+      "property_name": {
+        "color": "#066386"
+      },
+      "value": {
+        "color": "#89386f"
+      },
+      "constant.css": {
+        "color": "#89386f"
+      },
+      "string.plain": {
+        "color": "#89386f"
+      },
+      "plain_value": {
+        "color": "#89386f"
+      },
+      "tag.css": {
+        "color": "#584c9f"
+      },
+      "tag_name": {
+        "color": "#584c9f"
+      },
+      "class": {
+        "color": "#066386"
+      },
+      "class_name": {
+        "color": "#066386"
+      },
+      "selector.class": {
+        "color": "#066386"
+      },
+      "selector.id": {
+        "color": "#066386"
+      },
+      "id_name": {
+        "color": "#066386"
+      },
+      "selector.pseudo": {
+        "color": "#5c5c5e"
+      },
+      "pseudo_class_selector": {
+        "color": "#5c5c5e"
+      },
+      "pseudo_element_selector": {
+        "color": "#5c5c5e"
+      },
+      "keyword.directive": {
+        "color": "#584c9f"
+      },
+      "keyword.control.at-rule": {
+        "color": "#584c9f"
+      },
+      "at_keyword": {
+        "color": "#584c9f"
+      },
+      "variable.scss": {
+        "color": "#2f2f31"
+      },
+      "variable.css": {
+        "color": "#2f2f31"
+      },
+      "property.custom": {
+        "color": "#2f2f31"
+      },
+      "unit": {
+        "color": "#89386f"
+      },
+      "number.unit": {
+        "color": "#89386f"
+      },
+      "color": {
+        "color": "#89386f"
+      },
+      "constant.color": {
+        "color": "#89386f"
+      },
+      "keyword.important": {
+        "color": "#584c9f"
+      },
+      "variable.language": {
+        "color": "#584c9f"
+      },
+      "this": {
+        "color": "#584c9f"
+      },
+      "self": {
+        "color": "#584c9f"
+      },
+      "type.class": {
+        "color": "#89386f"
+      },
+      "property.object": {
+        "color": "#2f2f31"
+      },
+      "property_identifier": {
+        "color": "#2f2f31"
+      },
+      "shorthand_property_identifier": {
+        "color": "#2f2f31"
+      },
+      "shorthand_property_identifier_pattern": {
+        "color": "#2f2f31"
+      },
+      "method_definition": {
+        "color": "#066386"
+      },
+      "function.method.call": {
+        "color": "#066386"
+      },
+      "string.template": {
+        "color": "#4c6504"
+      },
+      "template_string": {
+        "color": "#4c6504"
+      },
+      "tag.jsx": {
+        "color": "#584c9f"
+      },
+      "tag.component": {
+        "color": "#89386f"
+      },
+      "punctuation": {
+        "color": "#5c5c5e"
+      },
+      "punctuation.bracket": {
+        "color": "#5c5c5e"
+      },
+      "punctuation.delimiter": {
+        "color": "#5c5c5e"
+      },
+      "punctuation.list_marker": {
+        "color": "#5c5c5e"
+      },
+      "punctuation.special": {
+        "color": "#584c9f"
+      },
+      "operator": {
+        "color": "#5c5c5e"
+      },
+      "tag": {
+        "color": "#584c9f"
+      },
+      "attribute": {
+        "color": "#066386"
+      },
+      "label": {
+        "color": "#584c9f"
+      },
+      "namespace": {
+        "color": "#584c9f"
+      },
+      "decorator": {
+        "color": "#066386"
+      },
+      "attribute.builtin": {
+        "color": "#066386"
+      },
+      "embedded": {
+        "color": "#2f2f31"
+      },
+      "preproc": {
+        "color": "#584c9f"
+      },
+      "text.literal": {
+        "color": "#4c6504"
+      },
+      "markup.heading": {
+        "color": "#584c9f",
+        "font_weight": 700
+      },
+      "markup.bold": {
+        "color": "#89386f",
+        "font_weight": 700
+      },
+      "markup.italic": {
+        "color": "#584c9f",
+        "font_style": "italic"
+      },
+      "markup.strikethrough": {
+        "color": "#636367"
+      },
+      "markup.link.url": {
+        "color": "#066386"
+      },
+      "markup.link.text": {
+        "color": "#066386"
+      },
+      "markup.quote": {
+        "color": "#636367",
+        "font_style": "italic"
+      },
+      "markup.list": {
+        "color": "#584c9f"
+      },
+      "markup.list.numbered": {
+        "color": "#584c9f"
+      },
+      "markup.list.unnumbered": {
+        "color": "#584c9f"
+      },
+      "markup.raw": {
+        "color": "#4c6504"
+      },
+      "markup.raw.inline": {
+        "color": "#4c6504"
+      },
+      "markup.raw.block": {
+        "color": "#4c6504"
+      },
+      "diff.plus": {
+        "color": "#4c6504"
+      },
+      "diff.minus": {
+        "color": "#963730"
+      },
+      "diff.delta": {
+        "color": "#89386f"
+      },
+      "link_text": {
+        "color": "#066386"
+      },
+      "link_uri": {
+        "color": "#584c9f"
+      },
+      "emphasis": {
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "font_weight": 700
+      },
+      "primary": {
+        "color": "#066386"
+      },
+      "title": {
+        "color": "#584c9f",
+        "font_weight": 700
+      },
+      "predictive": {
+        "color": "#636367",
+        "font_style": "italic"
+      },
+      "selector": {
+        "color": "#584c9f"
+      },
+      "enum": {
+        "color": "#89386f"
+      },
+      "hint": {
+        "color": "#636367"
+      },
+      "variant": {
+        "color": "#89386f"
+      }
+    },
+    "dark": {
+      "foreground": {
+        "color": "#e5e6ea"
+      },
+      "comment": {
+        "color": "#a2a4ac"
+      },
+      "comment.doc": {
+        "color": "#a2a4ac"
+      },
+      "string": {
+        "color": "#b1ce7d"
+      },
+      "string.escape": {
+        "color": "#f2a4d5"
+      },
+      "string.regex": {
+        "color": "#b1ce7d"
+      },
+      "string.special": {
+        "color": "#f2a4d5"
+      },
+      "string.special.symbol": {
+        "color": "#f2a4d5"
+      },
+      "number": {
+        "color": "#f2a4d5"
+      },
+      "constant": {
+        "color": "#f2a4d5"
+      },
+      "boolean": {
+        "color": "#f2a4d5"
+      },
+      "keyword": {
+        "color": "#bcb7fe"
+      },
+      "keyword.operator": {
+        "color": "#afb0b5"
+      },
+      "function": {
+        "color": "#71cdfc"
+      },
+      "function.method": {
+        "color": "#71cdfc"
+      },
+      "function.builtin": {
+        "color": "#71cdfc"
+      },
+      "function.special.definition": {
+        "color": "#71cdfc"
+      },
+      "function.call": {
+        "color": "#71cdfc"
+      },
+      "type": {
+        "color": "#f2a4d5"
+      },
+      "type.builtin": {
+        "color": "#f2a4d5"
+      },
+      "constructor": {
+        "color": "#f2a4d5"
+      },
+      "variable": {
+        "color": "#e5e6ea"
+      },
+      "variable.builtin": {
+        "color": "#bcb7fe"
+      },
+      "variable.member": {
+        "color": "#e5e6ea"
+      },
+      "variable.parameter": {
+        "color": "#e5e6ea"
+      },
+      "variable.special": {
+        "color": "#bcb7fe"
+      },
+      "property": {
+        "color": "#e5e6ea"
+      },
+      "property.css": {
+        "color": "#71cdfc"
+      },
+      "property.definition": {
+        "color": "#71cdfc"
+      },
+      "property_name": {
+        "color": "#71cdfc"
+      },
+      "value": {
+        "color": "#f2a4d5"
+      },
+      "constant.css": {
+        "color": "#f2a4d5"
+      },
+      "string.plain": {
+        "color": "#f2a4d5"
+      },
+      "plain_value": {
+        "color": "#f2a4d5"
+      },
+      "tag.css": {
+        "color": "#bcb7fe"
+      },
+      "tag_name": {
+        "color": "#bcb7fe"
+      },
+      "class": {
+        "color": "#71cdfc"
+      },
+      "class_name": {
+        "color": "#71cdfc"
+      },
+      "selector.class": {
+        "color": "#71cdfc"
+      },
+      "selector.id": {
+        "color": "#71cdfc"
+      },
+      "id_name": {
+        "color": "#71cdfc"
+      },
+      "selector.pseudo": {
+        "color": "#afb0b5"
+      },
+      "pseudo_class_selector": {
+        "color": "#afb0b5"
+      },
+      "pseudo_element_selector": {
+        "color": "#afb0b5"
+      },
+      "keyword.directive": {
+        "color": "#bcb7fe"
+      },
+      "keyword.control.at-rule": {
+        "color": "#bcb7fe"
+      },
+      "at_keyword": {
+        "color": "#bcb7fe"
+      },
+      "variable.scss": {
+        "color": "#e5e6ea"
+      },
+      "variable.css": {
+        "color": "#e5e6ea"
+      },
+      "property.custom": {
+        "color": "#e5e6ea"
+      },
+      "unit": {
+        "color": "#f2a4d5"
+      },
+      "number.unit": {
+        "color": "#f2a4d5"
+      },
+      "color": {
+        "color": "#f2a4d5"
+      },
+      "constant.color": {
+        "color": "#f2a4d5"
+      },
+      "keyword.important": {
+        "color": "#bcb7fe"
+      },
+      "variable.language": {
+        "color": "#bcb7fe"
+      },
+      "this": {
+        "color": "#bcb7fe"
+      },
+      "self": {
+        "color": "#bcb7fe"
+      },
+      "type.class": {
+        "color": "#f2a4d5"
+      },
+      "property.object": {
+        "color": "#e5e6ea"
+      },
+      "property_identifier": {
+        "color": "#e5e6ea"
+      },
+      "shorthand_property_identifier": {
+        "color": "#e5e6ea"
+      },
+      "shorthand_property_identifier_pattern": {
+        "color": "#e5e6ea"
+      },
+      "method_definition": {
+        "color": "#71cdfc"
+      },
+      "function.method.call": {
+        "color": "#71cdfc"
+      },
+      "string.template": {
+        "color": "#b1ce7d"
+      },
+      "template_string": {
+        "color": "#b1ce7d"
+      },
+      "tag.jsx": {
+        "color": "#bcb7fe"
+      },
+      "tag.component": {
+        "color": "#f2a4d5"
+      },
+      "punctuation": {
+        "color": "#afb0b5"
+      },
+      "punctuation.bracket": {
+        "color": "#afb0b5"
+      },
+      "punctuation.delimiter": {
+        "color": "#afb0b5"
+      },
+      "punctuation.list_marker": {
+        "color": "#afb0b5"
+      },
+      "punctuation.special": {
+        "color": "#bcb7fe"
+      },
+      "operator": {
+        "color": "#afb0b5"
+      },
+      "tag": {
+        "color": "#bcb7fe"
+      },
+      "attribute": {
+        "color": "#71cdfc"
+      },
+      "label": {
+        "color": "#bcb7fe"
+      },
+      "namespace": {
+        "color": "#bcb7fe"
+      },
+      "decorator": {
+        "color": "#71cdfc"
+      },
+      "attribute.builtin": {
+        "color": "#71cdfc"
+      },
+      "embedded": {
+        "color": "#e5e6ea"
+      },
+      "preproc": {
+        "color": "#bcb7fe"
+      },
+      "text.literal": {
+        "color": "#b1ce7d"
+      },
+      "markup.heading": {
+        "color": "#bcb7fe",
+        "font_weight": 700
+      },
+      "markup.bold": {
+        "color": "#f2a4d5",
+        "font_weight": 700
+      },
+      "markup.italic": {
+        "color": "#bcb7fe",
+        "font_style": "italic"
+      },
+      "markup.strikethrough": {
+        "color": "#a2a4ac"
+      },
+      "markup.link.url": {
+        "color": "#71cdfc"
+      },
+      "markup.link.text": {
+        "color": "#71cdfc"
+      },
+      "markup.quote": {
+        "color": "#a2a4ac",
+        "font_style": "italic"
+      },
+      "markup.list": {
+        "color": "#bcb7fe"
+      },
+      "markup.list.numbered": {
+        "color": "#bcb7fe"
+      },
+      "markup.list.unnumbered": {
+        "color": "#bcb7fe"
+      },
+      "markup.raw": {
+        "color": "#b1ce7d"
+      },
+      "markup.raw.inline": {
+        "color": "#b1ce7d"
+      },
+      "markup.raw.block": {
+        "color": "#b1ce7d"
+      },
+      "diff.plus": {
+        "color": "#b1ce7d"
+      },
+      "diff.minus": {
+        "color": "#fea69c"
+      },
+      "diff.delta": {
+        "color": "#f2a4d5"
+      },
+      "link_text": {
+        "color": "#71cdfc"
+      },
+      "link_uri": {
+        "color": "#bcb7fe"
+      },
+      "emphasis": {
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "font_weight": 700
+      },
+      "primary": {
+        "color": "#71cdfc"
+      },
+      "title": {
+        "color": "#bcb7fe",
+        "font_weight": 700
+      },
+      "predictive": {
+        "color": "#afb0b5",
+        "font_style": "italic"
+      },
+      "selector": {
+        "color": "#bcb7fe"
+      },
+      "enum": {
+        "color": "#f2a4d5"
+      },
+      "hint": {
+        "color": "#a2a4ac"
+      },
+      "variant": {
+        "color": "#f2a4d5"
+      }
+    }
+  }
+}
