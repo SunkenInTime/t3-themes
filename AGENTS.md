@@ -22,7 +22,7 @@ nothing else in that PR.
 - `src/vendor/t3code/` — files vendored verbatim from the t3code repo, synced
   daily by `.github/workflows/sync-vendor.yml`. **Never edit by hand**, except
   the local shims `lib/utils.ts`, `ThemePreviewCircles.ts`,
-  `shims/contracts.ts`, `rpc/atomRegistry.ts`, `state/server.ts`,
+  `shims/contracts.ts`, `shims/clientRuntimeErrors.ts`, `rpc/atomRegistry.ts`, `state/server.ts`,
   `i18n/messages.ts` and `themeBackground.ts` which are ours. `@t3tools/*` imports resolve through `paths` in `tsconfig.json`.
 - `src/lib/themes.ts` — loads built-in + community themes at build time
 - `src/pages/` — index (gallery grid) and `themes/[id]` (detail pages)
