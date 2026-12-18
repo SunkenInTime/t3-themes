@@ -4,7 +4,7 @@
   "name": "HER // RUINER SIGNAL",
   "appearance": "dark",
   "author": "ih8eay-toska",
-  "description": "An unofficial RUINER theme built around HER: flat crimson bars, near-black HUD panels, thin red rules and big uppercase type, with official HER art behind the chat. Colours are sampled from RUINER's own screens. SIGNAL adds a dithered sidebar, segmented meters, corner brackets and a red minimap.",
+  "description": "Unofficial RUINER theme around HER: crimson HUD bars, thin red rules, big uppercase type and official HER art. SIGNAL adds a dithered sidebar, meters, brackets and a red minimap.",
   "colors": {
     "canvas": "#080510",
     "chrome": "#05030b",
