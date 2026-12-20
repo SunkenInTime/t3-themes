@@ -7,7 +7,9 @@
       "@t3tools/contracts": ["./src/vendor/t3code/shims/contracts.ts"],
       "@t3tools/client-runtime/errors": ["./src/vendor/t3code/shims/clientRuntimeErrors.ts"],
       "@t3tools/shared/themePalettes": ["./src/vendor/t3code/shared/themePalettes.ts"],
-      "@t3tools/shared/themeCss": ["./src/vendor/t3code/shared/themeCss.ts"]
+      "@t3tools/shared/themeCss": ["./src/vendor/t3code/shared/themeCss.ts"],
+      "@t3tools/shared/themeColors": ["./src/vendor/t3code/shared/themeColors.ts"],
+      "@t3tools/shared/themeFile": ["./src/vendor/t3code/shared/themeFile.ts"]
     }
   },
   "include": ["src/**/*", "scripts/**/*"],

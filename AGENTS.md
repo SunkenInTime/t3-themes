@@ -22,7 +22,7 @@ nothing else in that PR.
 - `src/vendor/t3code/` — files vendored verbatim from the t3code repo, synced
   daily by `.github/workflows/sync-vendor.yml`. **Never edit by hand**, except
   the local shims `lib/utils.ts`, `ThemePreviewCircles.ts`,
-  `shims/contracts.ts`, `shims/clientRuntimeErrors.ts`, `rpc/atomRegistry.ts`, `state/server.ts`,
+  `shims/contracts.ts`, `shims/clientRuntimeErrors.ts`, `shims/initializeGT.ts`, `rpc/atomRegistry.ts`, `state/server.ts`,
   `i18n/messages.ts` and `themeBackground.ts` which are ours. `@t3tools/*` imports resolve through `paths` in `tsconfig.json`.
 - `src/lib/themes.ts` — loads built-in + community themes at build time
 - `src/pages/` — index (gallery grid) and `themes/[id]` (detail pages)
@@ -53,8 +53,9 @@ gracefully when they're absent, so most site work doesn't need them.
 
 - `effect` is pinned to the exact version t3code uses (currently `4.0.5`) —
   the vendored `themePalette.ts` depends on Effect v4 APIs. Do not bump it
-  independently. `gt-react` is pinned the same way (currently `12.0.0-samsara.15`, from
-  t3code's `apps/web/package.json`) for its `msg()` message strings.
+  independently. `gt-react` and `gt-i18n` are pinned the same way (currently
+  `12.0.0-samsara.21`, from t3code's `apps/web` and `packages/shared`
+  `package.json`) for their `msg()` message strings.
 - The site styles itself with T3Code's `--app-theme-*` CSS variables (see
   `src/layouts/Layout.astro`); prefer the mapped Tailwind tokens
   (`text-ink`, `bg-surface`, `border-border`, `text-accent`, …) over raw hex.
