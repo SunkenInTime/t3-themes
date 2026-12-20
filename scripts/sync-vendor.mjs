@@ -1,7 +1,7 @@
 // Re-fetches the vendored T3Code files from upstream. Run by the scheduled
 // sync-vendor workflow; safe to run locally too. Only files vendored verbatim
 // are listed here — the shims (lib/utils.ts, ThemePreviewCircles.ts,
-// shims/contracts.ts, shims/clientRuntimeErrors.ts, rpc/atomRegistry.ts, state/server.ts, i18n/messages.ts,
+// shims/contracts.ts, shims/clientRuntimeErrors.ts, shims/initializeGT.ts, rpc/atomRegistry.ts, state/server.ts, i18n/messages.ts,
 // themeBackground.ts) are ours.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -24,6 +24,14 @@ const FILES = [
   {
     remote: `${UPSTREAM}/packages/shared/src/themePalettes.ts`,
     local: "src/vendor/t3code/shared/themePalettes.ts",
+  },
+  {
+    remote: `${UPSTREAM}/packages/shared/src/themeColors.ts`,
+    local: "src/vendor/t3code/shared/themeColors.ts",
+  },
+  {
+    remote: `${UPSTREAM}/packages/shared/src/themeFile.ts`,
+    local: "src/vendor/t3code/shared/themeFile.ts",
   },
   {
     remote: `${UPSTREAM}/apps/web/src/lib/contextChipAccents.ts`,

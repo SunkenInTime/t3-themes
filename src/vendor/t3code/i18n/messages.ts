@@ -1,10 +1,11 @@
 // Local shim for t3code's `apps/web/src/i18n/messages.ts`. The gallery has no
 // locale switcher, so `m` always resolves the English source text through GT's
-// `mFallback`. Upstream's copy also tracks the active locale through
+// `mSource`. Upstream's copy also tracks the active locale through
 // `@t3tools/client-runtime`.
-import { mFallback, type M } from "gt-react";
+import { mSource, type M } from "gt-react";
+import "../shims/initializeGT";
 
 export type MessageResolver = M;
 
 /** Resolves a `msg()` message to its English text. */
-export const m: M = mFallback;
+export const m: M = mSource;
