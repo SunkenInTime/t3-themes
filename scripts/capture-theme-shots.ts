@@ -109,7 +109,14 @@ for (const definition of [...officialThemes, ...communityThemes]) {
         window.localStorage.setItem("t3code:theme-follow-system", "false");
         window.localStorage.setItem("t3code:theme-appearance-mode", appearance);
       },
-      { community: communityThemes, themeId: definition.id, appearance: mode },
+      // Only the theme being shot: all community themes together are past
+      // Chromium's 5 MB localStorage quota, and a throwing setItem leaves the
+      // demo with no theme at all.
+      {
+        community: officialThemes.includes(definition) ? [] : [definition],
+        themeId: definition.id,
+        appearance: mode,
+      },
     );
 
     const page = await context.newPage();
