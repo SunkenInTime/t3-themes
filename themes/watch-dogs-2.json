@@ -4,6 +4,7 @@
   "name": "Watch Dogs 2",
   "appearance": "dark",
   "author": "skfallin",
+  "description": "DedSec hacker UI from Watch Dogs 2: black panels, electric blue, magenta and terminal green, pixel font, scanlines and a dithered background.",
   "canvas": "#050505",
   "accent": "#0a14f5",
   "colors": {
