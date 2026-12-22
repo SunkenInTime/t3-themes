@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "id": "dark-plus",
+  "name": "Dark+",
+  "appearance": "dark",
+  "author": "juliuszsielski",
+  "description": "A faithful port of VS Code's classic Dark+ theme by Microsoft: neutral greys, the #007ACC blue accent and the original syntax colors you already know.",
+  "colors": {
+    "canvas": "#1E1E1E",
+    "accent": "#007ACC",
+    "accentForeground": "#FFFFFF",
+    "text": "#CCCCCC",
+    "messageForeground": "#D4D4D4",
+    "textMuted": "#9D9D9D",
+    "mutedForeground": "#9D9D9D",
+    "placeholder": "#A6A6A6",
+    "border": "#454545",
+    "surface": "#1E1E1E",
+    "surfaceRaised": "#252526",
+    "surfaceOverlay": "#252526",
+    "messageSurface": "#323232",
+    "input": "#2A2A2A",
+    "sidebar": "#252526",
+    "sidebarBorder": "#303031",
+    "sidebarForeground": "#CCCCCC",
+    "sidebarMutedForeground": "#BBBBBB",
+    "sidebarRowHover": "#2A2D2E",
+    "sidebarRowSelected": "#37373D",
+    "sidebarRowActive": "#37373D",
+    "chrome": "#3C3C3C",
+    "toolbar": "#252526",
+    "toolbarBorder": "#303031",
+    "toolbarForeground": "#CCCCCC",
+    "codeBackground": "#1E1E1E",
+    "codeForeground": "#D4D4D4",
+    "terminalBackground": "#1E1E1E",
+    "terminalForeground": "#CCCCCC",
+    "terminalCursor": "#AEAFAD",
+    "terminalSelection": "#264F78",
+    "focus": "#007FD4",
+    "error": "#F48771",
+    "warning": "#CCA700",
+    "accentSurface": "#04395E",
+    "messageAction": "#007ACC",
+    "messageActionForeground": "#FFFFFF",
+    "secondaryLabel": "#9D9D9D",
+    "errorForeground": "#F48771",
+    "errorSurface": "#3A2A28"
+  },
+  "css": ":root {\n  --diff-addition: #9CCC2C;\n  --diff-deletion: #FF0000;\n  --diff-addition-foreground: #81B88B;\n  --diff-deletion-foreground: #F48771;\n  --diffs-fg-number-addition-override: #858585;\n  --diffs-fg-number-deletion-override: #858585;\n}",
+  "syntax": {
+    "dark": {
+      "comment": {
+        "color": "#6A9955"
+      },
+      "comment.doc": {
+        "color": "#6A9955"
+      },
+      "string": {
+        "color": "#CE9178"
+      },
+      "string.regex": {
+        "color": "#D16969"
+      },
+      "string.escape": {
+        "color": "#D7BA7D"
+      },
+      "link_text": {
+        "color": "#CE9178"
+      },
+      "number": {
+        "color": "#B5CEA8"
+      },
+      "boolean": {
+        "color": "#569CD6"
+      },
+      "constant.builtin": {
+        "color": "#569CD6"
+      },
+      "constant": {
+        "color": "#4FC1FF"
+      },
+      "variable": {
+        "color": "#9CDCFE"
+      },
+      "variable.special": {
+        "color": "#569CD6"
+      },
+      "variable.parameter": {
+        "color": "#9CDCFE"
+      },
+      "keyword": {
+        "color": "#569CD6"
+      },
+      "operator": {
+        "color": "#D4D4D4"
+      },
+      "type": {
+        "color": "#4EC9B0"
+      },
+      "type.builtin": {
+        "color": "#4EC9B0"
+      },
+      "function": {
+        "color": "#DCDCAA"
+      },
+      "function.builtin": {
+        "color": "#DCDCAA"
+      },
+      "tag": {
+        "color": "#569CD6"
+      },
+      "attribute": {
+        "color": "#9CDCFE"
+      },
+      "punctuation.special": {
+        "color": "#D4D4D4"
+      },
+      "punctuation.bracket": {
+        "color": "#FFD700"
+      },
+      "punctuation.delimiter": {
+        "color": "#D4D4D4"
+      },
+      "punctuation.list_marker": {
+        "color": "#6796E6"
+      },
+      "punctuation": {
+        "color": "#D4D4D4"
+      },
+      "preproc": {
+        "color": "#569CD6"
+      },
+      "title": {
+        "color": "#569CD6",
+        "font_weight": 700
+      },
+      "emphasis.strong": {
+        "color": "#569CD6",
+        "font_weight": 700
+      },
+      "emphasis": {
+        "color": "#C586C0",
+        "font_style": "italic"
+      },
+      "text.literal": {
+        "color": "#CE9178"
+      },
+      "enum": {
+        "color": "#4EC9B0"
+      },
+      "property": {
+        "color": "#9CDCFE"
+      },
+      "label": {
+        "color": "#C8C8C8"
+      },
+      "constructor": {
+        "color": "#DCDCAA"
+      },
+      "namespace": {
+        "color": "#4EC9B0"
+      },
+      "diff.minus": {
+        "color": "#CE9178"
+      },
+      "diff.plus": {
+        "color": "#B5CEA8"
+      },
+      "embedded": {
+        "color": "#D4D4D4"
+      },
+      "selector": {
+        "color": "#D7BA7D"
+      },
+      "selector.pseudo": {
+        "color": "#D7BA7D"
+      },
+      "variant": {
+        "color": "#4FC1FF"
+      },
+      "string.special": {
+        "color": "#CE9178"
+      },
+      "punctuation.markup": {
+        "color": "#D4D4D4"
+      },
+      "primary": {
+        "color": "#D4D4D4"
+      },
+      "link_uri": {
+        "color": "#D4D4D4"
+      },
+      "hint": {
+        "color": "#D4D4D466"
+      },
+      "predictive": {
+        "color": "#D4D4D466"
+      },
+      "string.special.symbol": {
+        "color": "#D4D4D4"
+      },
+      "keyword.control": {
+        "color": "#C586C0"
+      },
+      "keyword.import": {
+        "color": "#C586C0"
+      },
+      "tag.doctype": {
+        "color": "#569CD6"
+      },
+      "punctuation.bracket.html": {
+        "color": "#808080"
+      },
+      "punctuation.bracket.jsx": {
+        "color": "#808080"
+      },
+      "punctuation.delimiter.html": {
+        "color": "#D4D4D4"
+      },
+      "punctuation.delimiter.jsx": {
+        "color": "#D4D4D4"
+      },
+      "tag.component.jsx": {
+        "color": "#4EC9B0"
+      },
+      "attribute.jsx": {
+        "color": "#9CDCFE"
+      },
+      "tag.jsx": {
+        "color": "#569CD6"
+      },
+      "text.jsx": {
+        "color": "#D4D4D4"
+      },
+      "type.class": {
+        "color": "#4EC9B0"
+      },
+      "function.definition": {
+        "color": "#DCDCAA"
+      },
+      "function.method": {
+        "color": "#DCDCAA"
+      },
+      "keyword.declaration": {
+        "color": "#569CD6"
+      },
+      "keyword.operator": {
+        "color": "#569CD6"
+      },
+      "property.json_key": {
+        "color": "#9CDCFE"
+      },
+      "selector.class": {
+        "color": "#D7BA7D"
+      },
+      "selector.id": {
+        "color": "#D7BA7D"
+      },
+      "keyword.jsdoc": {
+        "color": "#569CD6"
+      },
+      "type.jsdoc": {
+        "color": "#4EC9B0"
+      },
+      "variable.jsdoc": {
+        "color": "#9CDCFE"
+      },
+      "background": {
+        "color": "#1E1E1E"
+      },
+      "foreground": {
+        "color": "#D4D4D4"
+      }
+    }
+  }
+}
