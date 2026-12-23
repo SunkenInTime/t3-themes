@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "id": "blood",
+  "name": "Blood",
+  "appearance": "dark",
+  "author": "lucasbsartor",
+  "description": "Near-black, bone white and one red, after the Blood programming language. Quiet until something matters. Rest on your own message for three seconds.",
+  "colors": {
+    "canvas": "#090909",
+    "chrome": "#090909",
+    "toolbar": "#090909",
+    "toolbarForeground": "#f0f0f0",
+    "toolbarBorder": "#ffffff14",
+    "toolbarControl": "#111111",
+    "toolbarControlForeground": "#f0f0f0",
+    "toolbarControlHover": "#ffffff0d",
+    "surface": "#111111",
+    "surfaceRaised": "#111111",
+    "surfaceOverlay": "#111111",
+    "text": "#f0f0f0",
+    "textMuted": "#a2a2a2",
+    "border": "#ffffff14",
+    "input": "#ffffff1c",
+    "focus": "#e62a45",
+    "accent": "#e62a45",
+    "accentForeground": "#090909",
+    "secondary": "#ffffff08",
+    "secondaryForeground": "#f0f0f0",
+    "muted": "#ffffff08",
+    "mutedForeground": "#a2a2a2",
+    "placeholder": "#a2a2a2",
+    "secondaryLabel": "#a2a2a2",
+    "iconMuted": "#a2a2a2",
+    "accentSurface": "#ffffff0d",
+    "accentSurfaceForeground": "#f0f0f0",
+    "messageSurface": "#1d1d1d",
+    "messageForeground": "#f0f0f0",
+    "messageAction": "#e62a45",
+    "messageActionForeground": "#090909",
+    "messageActionHover": "#f2485f",
+    "update": "#e62a45",
+    "codeBackground": "#111111",
+    "codeForeground": "#f0f0f0",
+    "searchMatchActiveBackground": "#e62a45",
+    "searchMatchActiveForeground": "#090909",
+    "sidebar": "#0b0b0b",
+    "sidebarForeground": "#f0f0f0",
+    "sidebarMutedForeground": "#a2a2a2",
+    "sidebarControlSurface": "#ffffff08",
+    "sidebarRowHover": "#ffffff0d",
+    "sidebarBorder": "#ffffff14",
+    "terminalBackground": "#090909",
+    "terminalForeground": "#f0f0f0",
+    "terminalCursor": "#e62a45",
+    "sidebarRowActive": "#e62a451f",
+    "sidebarRowSelected": "#e62a451a",
+    "error": "#de3047",
+    "errorForeground": "#ff7d8b",
+    "errorSurface": "#ff5f6f26",
+    "warning": "#e0a53f",
+    "warningForeground": "#ecc27a",
+    "warningSurface": "#e0a53f26",
+    "updateForeground": "#ff7d8b",
+    "updateSurface": "#e62a4526",
+    "searchMatchBackground": "#e62a4559",
+    "searchMatchForeground": "#ffffff",
+    "terminalSelection": "#e62a4559",
+    "terminalScrollbar": "#ffffff1f",
+    "terminalScrollbarHover": "#ffffff40"
+  },
+  "variants": {
+    "light": {
+      "canvas": "#fcfaf7",
+      "chrome": "#fcfaf7",
+      "toolbar": "#fcfaf7",
+      "toolbarForeground": "#1c1917",
+      "toolbarBorder": "#e8e2d8",
+      "toolbarControl": "#ffffff",
+      "toolbarControlForeground": "#1c1917",
+      "toolbarControlHover": "#f2ede5",
+      "surface": "#ffffff",
+      "surfaceRaised": "#ffffff",
+      "surfaceOverlay": "#ffffff",
+      "text": "#1c1917",
+      "textMuted": "#574f47",
+      "border": "#e8e2d8",
+      "input": "#d9d2c6",
+      "focus": "#e62a45",
+      "accent": "#e62a45",
+      "accentForeground": "#090909",
+      "secondary": "#f7f3ed",
+      "secondaryForeground": "#1c1917",
+      "muted": "#f7f3ed",
+      "mutedForeground": "#574f47",
+      "placeholder": "#574f47",
+      "secondaryLabel": "#574f47",
+      "iconMuted": "#574f47",
+      "accentSurface": "#f2ede5",
+      "accentSurfaceForeground": "#1c1917",
+      "messageSurface": "#efeae2",
+      "messageForeground": "#1c1917",
+      "messageAction": "#e62a45",
+      "messageActionForeground": "#090909",
+      "messageActionHover": "#f2485f",
+      "update": "#e62a45",
+      "codeBackground": "#ffffff",
+      "codeForeground": "#1c1917",
+      "searchMatchActiveBackground": "#e62a45",
+      "searchMatchActiveForeground": "#090909",
+      "sidebar": "#f8f5f0",
+      "sidebarForeground": "#1c1917",
+      "sidebarMutedForeground": "#574f47",
+      "sidebarControlSurface": "#f7f3ed",
+      "sidebarRowHover": "#f2ede5",
+      "sidebarBorder": "#e8e2d8",
+      "terminalBackground": "#fcfaf7",
+      "terminalForeground": "#1c1917",
+      "terminalCursor": "#e62a45",
+      "sidebarRowActive": "#e62a4517",
+      "sidebarRowSelected": "#e62a4512",
+      "error": "#d0142f",
+      "errorForeground": "#a8122a",
+      "errorSurface": "#d0142f14",
+      "warning": "#9a6508",
+      "warningForeground": "#7a4f08",
+      "warningSurface": "#c982111f",
+      "updateForeground": "#a8122a",
+      "updateSurface": "#e62a4514",
+      "searchMatchBackground": "#e62a4540",
+      "searchMatchForeground": "#1c1917",
+      "terminalSelection": "#e62a4540",
+      "terminalScrollbar": "#1c19171f",
+      "terminalScrollbarHover": "#1c191740"
+    }
+  },
+  "syntax": {
+    "dark": {
+      "foreground": {
+        "color": "#dedede"
+      },
+      "comment": {
+        "color": "#827d77",
+        "font_style": "italic"
+      },
+      "string": {
+        "color": "#d1bc8c"
+      },
+      "string.escape": {
+        "color": "#ffffff"
+      },
+      "string.regex": {
+        "color": "#d1bc8c"
+      },
+      "number": {
+        "color": "#d1bc8c"
+      },
+      "boolean": {
+        "color": "#f23652"
+      },
+      "constant": {
+        "color": "#d1bc8c"
+      },
+      "keyword": {
+        "color": "#f23652"
+      },
+      "keyword.declaration": {
+        "color": "#f23652"
+      },
+      "keyword.import": {
+        "color": "#f23652"
+      },
+      "operator": {
+        "color": "#8a8580"
+      },
+      "function": {
+        "color": "#ffffff"
+      },
+      "type": {
+        "color": "#a8a195"
+      },
+      "variable": {
+        "color": "#dedede"
+      },
+      "variable.parameter": {
+        "color": "#c9c4bc"
+      },
+      "variable.special": {
+        "color": "#f23652"
+      },
+      "property": {
+        "color": "#dedede"
+      },
+      "punctuation": {
+        "color": "#827d77"
+      },
+      "tag": {
+        "color": "#f23652"
+      },
+      "attribute": {
+        "color": "#c9c4bc"
+      },
+      "namespace": {
+        "color": "#a8a195"
+      },
+      "title": {
+        "color": "#ffffff",
+        "font_weight": 700
+      },
+      "emphasis": {
+        "color": "#dedede",
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "color": "#ffffff",
+        "font_weight": 700
+      },
+      "link_uri": {
+        "color": "#ff6a7f"
+      },
+      "text.literal": {
+        "color": "#d1bc8c"
+      },
+      "diff.plus": {
+        "color": "#8fae7c"
+      },
+      "diff.minus": {
+        "color": "#ff6a7f"
+      }
+    },
+    "light": {
+      "foreground": {
+        "color": "#26221f"
+      },
+      "comment": {
+        "color": "#746b61",
+        "font_style": "italic"
+      },
+      "string": {
+        "color": "#755600"
+      },
+      "string.escape": {
+        "color": "#000000"
+      },
+      "string.regex": {
+        "color": "#755600"
+      },
+      "number": {
+        "color": "#755600"
+      },
+      "boolean": {
+        "color": "#c01530"
+      },
+      "constant": {
+        "color": "#755600"
+      },
+      "keyword": {
+        "color": "#c01530"
+      },
+      "keyword.declaration": {
+        "color": "#c01530"
+      },
+      "keyword.import": {
+        "color": "#c01530"
+      },
+      "operator": {
+        "color": "#746b61"
+      },
+      "function": {
+        "color": "#000000"
+      },
+      "type": {
+        "color": "#6b6255"
+      },
+      "variable": {
+        "color": "#26221f"
+      },
+      "variable.parameter": {
+        "color": "#443d36"
+      },
+      "variable.special": {
+        "color": "#c01530"
+      },
+      "property": {
+        "color": "#26221f"
+      },
+      "punctuation": {
+        "color": "#746b61"
+      },
+      "tag": {
+        "color": "#c01530"
+      },
+      "attribute": {
+        "color": "#443d36"
+      },
+      "namespace": {
+        "color": "#6b6255"
+      },
+      "title": {
+        "color": "#000000",
+        "font_weight": 700
+      },
+      "emphasis": {
+        "color": "#26221f",
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "color": "#000000",
+        "font_weight": 700
+      },
+      "link_uri": {
+        "color": "#c01530"
+      },
+      "text.literal": {
+        "color": "#755600"
+      },
+      "diff.plus": {
+        "color": "#4a6b36"
+      },
+      "diff.minus": {
+        "color": "#a8122a"
+      }
+    }
+  },
+  "css": ":root{--diffs-modified-color-override:#e62a45;--info:#746b61;--info-foreground:#5f574f}\n:root.dark{--info:#d8d2ca;--info-foreground:#d8d2ca}\n.chat-markdown a:not([data-markdown-image-link]):not(:has([data-slot=\"context-chip-label\"])){color:#c01530}\n.dark .chat-markdown a:not([data-markdown-image-link]):not(:has([data-slot=\"context-chip-label\"])){color:#ff6a7f}\n::selection{background:#e62a4559}\n.chat-markdown h1::selection{background:#090909;color:#e62a45}\n.composer-tiptap{caret-color:#e62a45}\n[data-user-message-bubble]::after{content:\"\";position:absolute;z-index:-1;right:calc(100% - 20px);top:max(0px,calc(50% - 28px));width:0;height:56px;pointer-events:none;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='56' viewBox='0 0 40 70'%3E%3Cg transform='translate(0 70) rotate(-90)'%3E%3Cpath d='M10 0h5v5h-5zM50 0h5v5h-5zM15 5h5v5h-5zM45 5h5v5h-5zM0 10h5v5h-5zM20 10h25v5h-25zM60 10h5v5h-5zM5 15h5v5h-5zM15 15h10v5h-10zM40 15h10v5h-10zM55 15h5v5h-5zM15 20h45v5h-45zM5 25h65v5h-65zM10 30h25v5h-25zM40 30h25v5h-25zM5 35h5v5h-5zM15 35h15v5h-15zM45 35h15v5h-15zM65 35h5v5h-5z' fill='%23e62a45'/%3E%3Cpath d='M20 15h5v5h-5zM40 15h5v5h-5z' fill='%23bff270'/%3E%3C/g%3E%3C/svg%3E\") 0 0/32px 56px no-repeat}\n@media (prefers-reduced-motion:no-preference){[data-user-message-bubble]:hover::after{width:42px;transition:width .35s steps(6) 3s}}\n.chat-markdown input[type=checkbox]{appearance:none;width:1em;height:1em;border:1.5px solid #8a8580;border-radius:.25em}\n.chat-markdown input[type=checkbox]:checked{border-color:#e62a45;background:#e62a45 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.6l3.3 3.2 6.4-7.6' fill='none' stroke='%23090909' stroke-width='2.4'/%3E%3C/svg%3E\") center/100% no-repeat}\n.chat-markdown del{text-decoration:none;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='8' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 1.7L15 1.5L31 0.9L46 2.7L62 0.6L77 1.8L92 2.8L108 0.8L123 2.0L138 2.1L154 0.7L169 1.5L185 2.3L200 1.7L215 2.4L231 1.0L246 1.2L262 0.9L277 1.8L292 2.9L308 2.0L323 2.5L338 1.5L354 2.4L369 0.8L385 1.3L400 2.2L400 5.8L385 6.6L369 7.4L354 6.9L338 7.1L323 6.9L308 5.6L292 7.1L277 5.4L262 5.4L246 7.5L231 6.7L215 6.4L200 7.5L185 6.5L169 5.4L154 7.3L138 6.1L123 7.3L108 6.2L92 5.4L77 7.1L62 7.6L46 7.4L31 6.3L15 7.6L0 7.4z' fill='%23e62a45'/%3E%3C/svg%3E\") 0 58%/100% 3px no-repeat;-webkit-box-decoration-break:clone}\n.chat-markdown .chat-markdown-file-link{--context-chip-message-ink:#c01530}\n.dark .chat-markdown .chat-markdown-file-link{--context-chip-message-ink:#ff6a7f}\n[data-message-role=\"assistant\"] .chat-markdown h1{width:fit-content;max-width:100%;padding:.16em .55em .2em;background:#e62a45;color:#090909;clip-path:polygon(0% 0.9px,6% 0.4px,12% 1.4px,18% 1.4px,24% 0.6px,29% 0.4px,35% 0px,41% 0.9px,47% 0px,53% 0.6px,59% 0.9px,65% 1.4px,71% 0px,76% 1.9px,82% 1.4px,88% 0.9px,94% 1.4px,100% 1.9px,calc(100% - 1.2px) 38%,100% 64%,100% calc(100% - 0px),94% calc(100% - 1.4px),88% calc(100% - 0px),82% calc(100% - 0.6px),76% calc(100% - 0.4px),71% calc(100% - 1.9px),65% calc(100% - 0.4px),59% calc(100% - 0px),53% calc(100% - 0.4px),47% calc(100% - 1.4px),41% calc(100% - 0.9px),35% calc(100% - 1.9px),29% calc(100% - 0.9px),24% calc(100% - 1.9px),18% calc(100% - 0.9px),12% calc(100% - 1.4px),6% calc(100% - 0px),0% calc(100% - 1.9px),1.2px 70%,0 41%)}\n[data-message-role=\"assistant\"] .chat-markdown h1 *{color:inherit!important;background:none!important}\n.chat-markdown h2{width:fit-content;max-width:100%;padding-bottom:.28em;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='8' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 2.1L15 2.4L31 2.5L46 2.9L62 2.4L77 2.9L92 0.7L108 1.7L123 2.9L138 2.2L154 2.8L169 0.9L185 1.7L200 1.2L215 1.9L231 2.0L246 0.6L262 1.1L277 1.3L292 2.8L308 2.5L323 1.0L338 2.5L354 0.9L369 2.1L385 0.9L400 0.6L400 5.4L385 7.1L369 7.1L354 5.2L338 5.4L323 6.9L308 5.2L292 6.3L277 5.9L262 7.1L246 5.3L231 5.9L215 5.2L200 5.4L185 6.9L169 6.7L154 7.2L138 7.2L123 7.4L108 6.9L92 6.1L77 7.6L62 5.9L46 6.8L31 6.8L15 5.6L0 6.4z' fill='%23e62a45'/%3E%3C/svg%3E\") 0 100%/min(100%,9rem) 4px no-repeat}\n.chat-markdown hr{border:0;height:2px;margin:1.6rem 0;background:linear-gradient(#e62a45,#e62a45) 0 0/28px 2px no-repeat,linear-gradient(var(--border),var(--border)) 0 100%/100% 1px no-repeat}\n.chat-markdown ul>li:not(.task-list-item)::marker{content:\"▸  \";color:var(--muted-foreground)}\n.chat-markdown blockquote{border-left:0;padding-left:1.25rem;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1.5 1.5l3-3M0 6l6-6M4.5 7.5l3-3' stroke='%23857f7a' stroke-width='1.3'/%3E%3C/svg%3E\") 0 0/6px 6px repeat-y}"
+}
