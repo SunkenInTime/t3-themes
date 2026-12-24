@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "id": "dratula",
+  "name": "dRATula",
+  "appearance": "dark",
+  "author": "VladyslavAtom",
+  "description": "Rat-gray dark theme with a bite. Inspired by the Darcula theme from IntelliJ Platform (Apache 2.0). Not affiliated with JetBrains.",
+  "colors": {
+    "canvas": "#2b2b2b",
+    "chrome": "#3c3f41",
+    "toolbar": "#3c3f41",
+    "toolbarForeground": "#bbbbbb",
+    "toolbarBorder": "#323232",
+    "toolbarControl": "#4c5052",
+    "toolbarControlForeground": "#bbbbbb",
+    "toolbarControlHover": "#5c6164",
+    "surface": "#313335",
+    "surfaceRaised": "#3c3f41",
+    "surfaceOverlay": "#3c3f41",
+    "text": "#bbbbbb",
+    "textMuted": "#999999",
+    "border": "#515151",
+    "input": "#646464",
+    "focus": "#466d94",
+    "accent": "#4a88c7",
+    "accentForeground": "#ffffff",
+    "secondary": "#4c5052",
+    "secondaryForeground": "#bbbbbb",
+    "muted": "#313335",
+    "mutedForeground": "#999999",
+    "placeholder": "#8c8c8c",
+    "secondaryLabel": "#999999",
+    "iconMuted": "#afb1b3",
+    "error": "#bc3f3c",
+    "errorForeground": "#ff6b68",
+    "errorSurface": "#45302b",
+    "warning": "#be9117",
+    "warningForeground": "#d9a343",
+    "warningSurface": "#52503a",
+    "update": "#4a88c7",
+    "updateForeground": "#589df6",
+    "updateSurface": "#1d3857",
+    "accentSurface": "#4c5052",
+    "accentSurfaceForeground": "#dedede",
+    "messageSurface": "#2f475e",
+    "messageForeground": "#dde6ee",
+    "messageAction": "#2f65ca",
+    "messageActionForeground": "#ffffff",
+    "messageActionHover": "#4a7de0",
+    "codeBackground": "#2b2b2b",
+    "codeForeground": "#a9b7c6",
+    "searchMatchBackground": "#32593d",
+    "searchMatchForeground": "#dedede",
+    "searchMatchActiveBackground": "#214283",
+    "searchMatchActiveForeground": "#ffffff",
+    "sidebar": "#3c3f41",
+    "sidebarForeground": "#bbbbbb",
+    "sidebarMutedForeground": "#999999",
+    "sidebarControlSurface": "#45494a",
+    "sidebarRowHover": "#464a4d",
+    "sidebarRowActive": "#2f65ca",
+    "sidebarRowSelected": "#2f65ca",
+    "sidebarBorder": "#323232",
+    "terminalBackground": "#2b2b2b",
+    "terminalForeground": "#bbbbbb",
+    "terminalCursor": "#bbbbbb",
+    "terminalSelection": "#214283",
+    "terminalScrollbar": "#4d4d4d",
+    "terminalScrollbarHover": "#616161"
+  },
+  "css": "html[data-theme-id]:not([data-theme-id=\"\"]) {\n  --info: #4a88c7;\n  --info-foreground: #589df6;\n  --success: #629755;\n  --success-foreground: #77b767;\n  /* Diff rows mix 30% of these into #2b2b2b: #294436 added, #484a4a deleted. */\n  --diff-addition: #247e50;\n  --diff-deletion: #8c9292;\n  --diff-addition-foreground: #77b767;\n  --diff-deletion-foreground: #a4a3a3;\n  --diffs-addition-color-override: #629755;\n  --diffs-deletion-color-override: #8c9292;\n  --app-scrollbar-thumb: rgb(166 166 166 / 28%);\n  --app-scrollbar-thumb-hover: rgb(166 166 166 / 45%);\n}\n::selection { background-color: #214283; }\n/* Inspired by the Darcula theme from IntelliJ Platform (Apache 2.0). Not affiliated with JetBrains. */\n.chat-markdown:not(.user-message-markdown) :not(pre) > code { color: #77b767; }\n.chat-markdown:not(.user-message-markdown) strong { color: #e3e6ea; }\n.chat-markdown:not(.user-message-markdown) li::marker { color: #589df6; }\n.chat-markdown:not(.user-message-markdown) :is(h1, h2, h3, h4, th) { color: #ffc66d; }\n/* Warm header gradient. */\n[data-chat-header] { background: linear-gradient(90deg, #534c33, #3c3f41 45%) !important; }\n/* Focused list selection: light text on #2f65ca. */\n[data-sidebar-row][aria-current=\"page\"] span:not([aria-hidden]),\n[data-sidebar-row][aria-current=\"page\"] button { color: #ffffff !important; }\n[data-sidebar-row][aria-current=\"page\"] svg { color: #cfe0ff; }\nbutton[class~=\"peer/menu-button\"][data-active=\"true\"],\nbutton[class~=\"peer/menu-button\"][data-active=\"true\"] svg { color: #ffffff !important; }\n/* Run-button green. */\n[data-chat-composer-form] button[type=\"submit\"]:not(:disabled) { background: #499c54 !important; color: #ffffff !important; }\n[data-slot=\"composer-host\"]:focus-within { border-color: #466d94; }\n/* IDE icon accents. */\nsvg:is(.lucide-folder, .lucide-folder-open, .lucide-folder-closed) { color: #d9a343; }\nsvg.lucide-plus { color: #62b543; }\nsvg.lucide-bot { color: #b189f5; }\nsvg.lucide-laptop { color: #6897bb; }\nsvg.lucide-mic { color: #e05555; }\nsvg.lucide-paperclip { color: #589df6; }\n[data-slot=\"sidebar-footer\"] svg:is(.lucide-git-pull-request, .lucide-git-pull-request-arrow) { color: #589df6; }\n[data-slot=\"sidebar-footer\"] svg.lucide-circle-dot { color: #62b543; }\n[data-slot=\"sidebar-footer\"] svg:is(.lucide-chart-column, .lucide-chart-no-axes-column) { color: #d9a343; }\n[data-slot=\"sidebar-footer\"] svg.lucide-settings { color: #b189f5; }\n[data-slot=\"button\"] svg.lucide-plus { color: inherit; }\n",
+  "syntax": {
+    "dark": {
+      "foreground": {
+        "color": "#a9b7c6"
+      },
+      "comment": {
+        "color": "#808080"
+      },
+      "comment.doc": {
+        "color": "#629755",
+        "font_style": "italic"
+      },
+      "string": {
+        "color": "#6a8759"
+      },
+      "string.escape": {
+        "color": "#cc7832"
+      },
+      "string.regex": {
+        "color": "#6a8759"
+      },
+      "number": {
+        "color": "#6897bb"
+      },
+      "boolean": {
+        "color": "#cc7832"
+      },
+      "constant": {
+        "color": "#9876aa"
+      },
+      "keyword": {
+        "color": "#cc7832"
+      },
+      "keyword.declaration": {
+        "color": "#cc7832"
+      },
+      "keyword.import": {
+        "color": "#cc7832"
+      },
+      "operator": {
+        "color": "#a9b7c6"
+      },
+      "function": {
+        "color": "#ffc66d"
+      },
+      "type": {
+        "color": "#a9b7c6"
+      },
+      "variable": {
+        "color": "#a9b7c6"
+      },
+      "variable.parameter": {
+        "color": "#a9b7c6"
+      },
+      "variable.special": {
+        "color": "#94558d"
+      },
+      "property": {
+        "color": "#9876aa"
+      },
+      "punctuation": {
+        "color": "#a9b7c6"
+      },
+      "tag": {
+        "color": "#e8bf6a"
+      },
+      "attribute": {
+        "color": "#bababa"
+      },
+      "namespace": {
+        "color": "#a9b7c6"
+      },
+      "title": {
+        "color": "#9876aa",
+        "font_weight": 700
+      },
+      "emphasis": {
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "font_weight": 700
+      },
+      "link_uri": {
+        "color": "#287bde"
+      },
+      "text.literal": {
+        "color": "#6a8759"
+      },
+      "diff.plus": {
+        "color": "#629755"
+      },
+      "diff.minus": {
+        "color": "#a4a3a3"
+      }
+    }
+  }
+}
