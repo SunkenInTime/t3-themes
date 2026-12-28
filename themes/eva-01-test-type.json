@@ -4,7 +4,7 @@
   "name": "EVA-01 Test Type",
   "appearance": "dark",
   "author": "byakko-the-kat",
-  "description": "Unit-01 Test Type violet & bio-phosphor green HUD (dark) with Central Dogma lab (light), A.T. Field geometry, and bio-helix CRT.",
+  "description": "Neon Genesis Evangelion Unit-01 Test Type violet & bio-phosphor green HUD (dark) with NERV Central Dogma lab (light), A.T. Field grid, and helix CRT.",
   "colors": {
     "canvas": "#07050C",
     "chrome": "#0A0612",
