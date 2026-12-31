@@ -1,7 +1,10 @@
 {
   "version": 1,
+  "id": "tet-dinh-mui",
   "name": "Tết Đinh Mùi",
   "appearance": "dark",
+  "author": "thanhpp",
+  "description": "Dark lacquer Vietnamese Lunar New Year (Tết Đinh Mùi 2027) theme with subtle vermilion red, Đông Sơn drum & Chim Hạc sidebar, drifting blossoms, running goat, and fireworks.",
   "colors": {
     "accent": "oklch(0.59 0.184 27)",
     "accentForeground": "oklch(0.99 0.006 85)",
