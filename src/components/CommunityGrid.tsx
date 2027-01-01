@@ -1,7 +1,14 @@
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { useQuery } from "convex/react";
 import { anyApi } from "convex/server";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  clearPreHydrationSearch,
+  normalizeSearchText,
+  queryTokens,
+  readSearchFromUrl,
+  writeSearchToUrl,
+} from "../lib/gallerySearch";
 import { sortThemes, type RankingSignals, type SortMode } from "../lib/ranking";
 import type { ThemeCardPreviewColors } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { ThemeWireframe } from "../vendor/t3code/components/settings/ThemeWireframe";
@@ -31,19 +38,15 @@ type LikesState = {
   activityHalfLifeMs?: number;
 };
 
-function normalizeSearchText(value: string): string {
-  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-}
-
-function queryTokens(value: string): string[] {
-  return normalizeSearchText(value).trim().split(/\s+/).filter(Boolean);
+function searchableText(card: CardData): string {
+  return normalizeSearchText(
+    [card.label, card.byline, card.description].filter(Boolean).join(" "),
+  );
 }
 
 function matchesSearch(card: CardData, tokens: string[]): boolean {
   if (tokens.length === 0) return true;
-  const searchable = normalizeSearchText(
-    [card.label, card.byline, card.description].filter(Boolean).join(" "),
-  );
+  const searchable = searchableText(card);
   return tokens.every((token) => searchable.includes(token));
 }
 
@@ -70,7 +73,11 @@ function Card({
 }) {
   const hasBoth = Boolean(card.shotLight && card.shotDark);
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-transform duration-200 hover:-translate-y-0.5 hover:border-border">
+    <article
+      data-theme-id={card.id}
+      data-search={searchableText(card)}
+      className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-transform duration-200 hover:-translate-y-0.5 hover:border-border"
+    >
       <a href={`/themes/${card.id}/`} data-astro-prefetch="hover" className="block">
         <span className="relative block aspect-[16/10] overflow-hidden border-b border-border/60">
           <span className="absolute inset-0">
@@ -187,10 +194,36 @@ function GridWithLikes({
   );
 }
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export default function CommunityGrid({ themes }: { themes: CardData[] }) {
   const [sort, setSort] = useState<SortMode>("trending");
   const [query, setQuery] = useState("");
+  const [hydrated, setHydrated] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // The page is static, so the first render must match SSR; restore `?q=` right
+  // after hydration, then lift the pre-hydration filter <style> once committed.
+  useIsomorphicLayoutEffect(() => {
+    setQuery(readSearchFromUrl());
+    setHydrated(true);
+  }, []);
+  useIsomorphicLayoutEffect(() => {
+    if (hydrated) clearPreHydrationSearch();
+  }, [hydrated]);
+  useEffect(() => {
+    const galleryPath = window.location.pathname;
+    const onPopState = () => {
+      if (window.location.pathname === galleryPath) {
+        setQuery(readSearchFromUrl());
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+  const updateQuery = (nextQuery: string) => {
+    setQuery(nextQuery);
+    writeSearchToUrl(nextQuery);
+  };
   // Anchor `now` to the newest theme's timestamp during SSR/hydration so the
   // initial render matches deterministically, then switch to wall-clock time on mount.
   const maxAddedAt = useMemo(
@@ -245,7 +278,7 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
               id="theme-search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => updateQuery(event.target.value)}
               placeholder="Search themes"
               autoComplete="off"
               className="h-[30px] w-full rounded-full border border-border/60 bg-transparent px-3 pr-10 font-mono text-xs text-ink placeholder:text-ink-muted/70 [appearance:textfield] focus:border-border [&::-webkit-search-cancel-button]:appearance-none"
@@ -255,7 +288,7 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
                 type="button"
                 aria-label="Clear theme search"
                 onClick={() => {
-                  setQuery("");
+                  updateQuery("");
                   searchInputRef.current?.focus();
                 }}
                 className="absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"

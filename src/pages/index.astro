@@ -52,4 +52,46 @@ const cards: CardData[] = communityThemes.map((theme) => {
       )
     }
   </section>
+  <script is:inline>
+    // Apply `?q=` before first paint on direct loads/reloads so the visitor never
+    // sees a flash of the unfiltered SSR grid before React hydrates.
+    (() => {
+      const STYLE_ID = "tt-pre-search";
+      if (document.getElementById(STYLE_ID)) return;
+      const q = (new URLSearchParams(location.search).get("q") || "").trim();
+      if (!q) return;
+      const input = document.getElementById("theme-search");
+      if (input && input.tagName === "INPUT") input.value = q;
+      const tokens = q
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      const cards = document.querySelectorAll("#community article[data-theme-id]");
+      const matched = [];
+      const hidden = [];
+      for (const card of cards) {
+        const id = card.getAttribute("data-theme-id");
+        if (!id) continue;
+        const text = card.getAttribute("data-search") || "";
+        if (tokens.every((token) => text.includes(token))) matched.push(id);
+        else hidden.push(id);
+      }
+      if (hidden.length === 0) return;
+      const esc = (id) =>
+        window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, "\\$&");
+      const sel = (ids) =>
+        ids.map((id) => `#community article[data-theme-id="${esc(id)}"]`).join(",");
+      const style = document.createElement("style");
+      style.id = STYLE_ID;
+      style.textContent =
+        matched.length === 0
+          ? "#community article[data-theme-id]{display:none}"
+          : matched.length <= hidden.length
+            ? `#community article[data-theme-id]{display:none}${sel(matched)}{display:block}`
+            : `${sel(hidden)}{display:none}`;
+      document.head.append(style);
+    })();
+  </script>
 </Layout>
