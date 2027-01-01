@@ -279,4 +279,5 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
 
   syncBackLink();
   document.addEventListener("astro:page-load", syncBackLink);
+  window.addEventListener("pageshow", syncBackLink);
 </script>

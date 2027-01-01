@@ -2,8 +2,32 @@ const SEARCH_PARAM = "q";
 const STORAGE_KEY = "tt-gallery-search";
 const PRE_SEARCH_STYLE_ID = "tt-pre-search";
 
-// In-memory fallback keeps the theme-page back link working when storage is blocked.
-let memoryQuery = "";
+type RememberedSearchState = {
+  query: string;
+  storageWriteFailed: boolean;
+};
+
+declare global {
+  interface Window {
+    __ttGallerySearch?: RememberedSearchState;
+  }
+}
+
+// In-memory fallback keeps the theme-page back link working when storage is
+// blocked or rejects writes (shared with index.astro's pre-hydration script).
+const fallbackState: RememberedSearchState = {
+  query: "",
+  storageWriteFailed: false,
+};
+
+function getRememberedState(): RememberedSearchState {
+  if (typeof window === "undefined") return fallbackState;
+  try {
+    return (window.__ttGallerySearch ??= { query: "", storageWriteFailed: false });
+  } catch {
+    return fallbackState;
+  }
+}
 
 function normalizeQuery(value: string | null): string {
   return value ? value.trim() : "";
@@ -27,20 +51,25 @@ function withSearch(url: URL, query: string): URL {
 // Remembered per tab so theme detail pages can link back to the same search.
 function rememberSearch(query: string): void {
   const normalized = normalizeQuery(query);
-  memoryQuery = normalized;
+  const state = getRememberedState();
+  state.query = normalized;
   try {
     if (normalized) sessionStorage.setItem(STORAGE_KEY, normalized);
     else sessionStorage.removeItem(STORAGE_KEY);
+    state.storageWriteFailed = false;
   } catch {
-    // Storage blocked: fall back to memoryQuery / unfiltered gallery URL.
+    // Storage blocked or write rejected: keep using state.query until a write succeeds.
+    state.storageWriteFailed = true;
   }
 }
 
 function readRememberedSearch(): string {
+  const state = getRememberedState();
+  if (state.storageWriteFailed) return state.query;
   try {
     return normalizeQuery(sessionStorage.getItem(STORAGE_KEY));
   } catch {
-    return memoryQuery;
+    return state.query;
   }
 }
 
@@ -72,11 +101,15 @@ function escapeCssAttr(value: string): string {
     : value.replace(/["\\]/g, "\\$&");
 }
 
-// Hide non-matching SSR cards via an external <style> and populate the search
-// input before first paint / view-transition swap, without mutating any DOM
-// structure or attributes that React hydrates.
+// Hide non-matching SSR cards via an external <style>, remember the query, and
+// populate the search input before first paint / view-transition swap, without
+// mutating any DOM structure or attributes that React hydrates.
 function prefilterGalleryDocument(doc: Document, search: string): void {
+  if (!doc.getElementById("community")) return;
+
   const query = normalizeQuery(new URLSearchParams(search).get(SEARCH_PARAM));
+  rememberSearch(query);
+
   const existing = doc.getElementById(PRE_SEARCH_STYLE_ID);
   if (!query) {
     existing?.remove();
@@ -89,7 +122,10 @@ function prefilterGalleryDocument(doc: Document, search: string): void {
   }
 
   const cards = doc.querySelectorAll<HTMLElement>("#community article[data-theme-id]");
-  if (cards.length === 0) return;
+  if (cards.length === 0) {
+    existing?.remove();
+    return;
+  }
 
   const tokens = queryTokens(query);
   const matched: string[] = [];

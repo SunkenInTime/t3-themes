@@ -53,15 +53,29 @@ const cards: CardData[] = communityThemes.map((theme) => {
     }
   </section>
   <script is:inline>
-    // Apply `?q=` before first paint on direct loads/reloads so the visitor never
-    // sees a flash of the unfiltered SSR grid before React hydrates.
+    // Remember `?q=` and apply it before first paint on direct loads/reloads so
+    // links followed pre-hydration keep the query and the unfiltered SSR grid never flashes.
     (() => {
+      const STORAGE_KEY = "tt-gallery-search";
       const STYLE_ID = "tt-pre-search";
-      if (document.getElementById(STYLE_ID)) return;
       const q = (new URLSearchParams(location.search).get("q") || "").trim();
-      if (!q) return;
+      let storageWriteFailed = false;
+      try {
+        if (q) sessionStorage.setItem(STORAGE_KEY, q);
+        else sessionStorage.removeItem(STORAGE_KEY);
+      } catch {
+        storageWriteFailed = true;
+      }
+      window.__ttGallerySearch = { query: q, storageWriteFailed };
+
+      const existing = document.getElementById(STYLE_ID);
+      if (!q) {
+        if (existing) existing.remove();
+        return;
+      }
       const input = document.getElementById("theme-search");
       if (input && input.tagName === "INPUT") input.value = q;
+      if (existing) return;
       const tokens = q
         .normalize("NFD")
         .replace(/\p{Diacritic}/gu, "")
@@ -80,7 +94,9 @@ const cards: CardData[] = communityThemes.map((theme) => {
       }
       if (hidden.length === 0) return;
       const esc = (id) =>
-        window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, "\\$&");
+        window.CSS && typeof CSS.escape === "function"
+          ? CSS.escape(id)
+          : id.replace(/["\\]/g, "\\$&");
       const sel = (ids) =>
         ids.map((id) => `#community article[data-theme-id="${esc(id)}"]`).join(",");
       const style = document.createElement("style");
