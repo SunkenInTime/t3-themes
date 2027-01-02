@@ -53,6 +53,7 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
   paletteDark={pagePalettes.dark}
 >
   <a
+    id="all-themes-link"
     href="/"
     data-astro-prefetch="viewport"
     class="font-mono text-xs text-ink-muted transition-colors hover:text-ink"
@@ -264,3 +265,13 @@ const groupedRoles = [...GROUPS.map((group) => group.label), "other"]
     ))
   }
 </Layout>
+
+<script>
+  import { lastGalleryHref } from "../../lib/gallerySort";
+
+  // Return to the gallery with the sort the visitor left it on.
+  document.addEventListener("astro:page-load", () => {
+    const link = document.getElementById("all-themes-link");
+    if (link) link.setAttribute("href", lastGalleryHref());
+  });
+</script>

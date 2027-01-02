@@ -1,7 +1,8 @@
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { useQuery } from "convex/react";
 import { anyApi } from "convex/server";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { readSortFromUrl, writeSortToUrl } from "../lib/gallerySort";
 import { sortThemes, type RankingSignals, type SortMode } from "../lib/ranking";
 import type { ThemeCardPreviewColors } from "../vendor/t3code/components/settings/ThemePreviewCircles";
 import { ThemeWireframe } from "../vendor/t3code/components/settings/ThemeWireframe";
@@ -189,6 +190,9 @@ function GridWithLikes({
 
 export default function CommunityGrid({ themes }: { themes: CardData[] }) {
   const [sort, setSort] = useState<SortMode>("trending");
+  // The page is static, so the first render must match the default sort; pick up
+  // `?sort=` right after hydration.
+  useLayoutEffect(() => setSort(readSortFromUrl()), []);
   const [query, setQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
   // Anchor `now` to the newest theme's timestamp during SSR/hydration so the
@@ -275,7 +279,10 @@ export default function CommunityGrid({ themes }: { themes: CardData[] }) {
               key={option.key}
               type="button"
               aria-pressed={sort === option.key}
-              onClick={() => setSort(option.key)}
+              onClick={() => {
+                setSort(option.key);
+                writeSortToUrl(option.key);
+              }}
               className={`rounded-full px-2.5 py-1 transition-colors sm:px-3 ${
                 sort === option.key
                   ? "bg-accent text-accent-foreground"
